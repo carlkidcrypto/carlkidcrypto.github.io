@@ -43,8 +43,9 @@ Without explicit device filtering and deterministic naming rules:
   rooms and automations.
 
 In this tutorial, we will configure ``whiteList`` and ``blackList`` filtering
-in Matterbridge, enforce deterministic MAC-based and postfix device naming,
-and preserve stable Matter node identities across container restarts.
+in Matterbridge, examine deterministic MAC-based device naming (and optional
+custom-plugin postfixing), and preserve stable Matter node identities across
+container restarts.
 
 How Matterbridge Device Filtering Works
 =======================================
@@ -107,19 +108,26 @@ In Matterbridge, every bridged device requires two distinct identifiers:
   by Matter controllers to track the device across reboots.
 
 PurpleAir LAN sensors expose their Wi-Fi MAC address in ``/json`` payloads,
-while cloud sensors expose a permanent ``sensor_index``. Deriving
-``uniqueId`` from the MAC address or ``sensor_index``—never from a mutable
-display label—lets you safely rename rooms or labels without losing controller
-history.
+while cloud sensors expose a permanent ``sensor_index``. Keep in mind that
+Matterbridge's default endpoint builder hashes ``deviceName`` together with
+``serialNumber`` when computing ``uniqueId``—so a stable ``sensor_index`` alone
+does **not** make upstream feed-name changes safe unless you either override
+``uniqueId`` explicitly from the MAC address / ``sensor_index`` or rename the
+accessory inside your Matter controller (Apple Home / Home Assistant) instead
+of changing the feed name.
 
 Implementing Custom Naming & Filtering in TypeScript
 ----------------------------------------------------
 
-Below is a clean TypeScript helper illustrating how a Matterbridge plugin
-applies deterministic naming, ``namePostfix`` collision avoidance, and
-allow/block filtering before calling ``registerDevice()``:
+Below is an illustrative TypeScript helper showing how a custom Matterbridge
+plugin can normalize MAC-shaped feed names (such as ``AA:BB:CC:84:A1:4B`` ->
+``purple-air-84-a1-4b``), apply an optional custom ``namePostfix`` to the
+display name, and evaluate allow/block lists before calling
+``registerDevice()``:
 
 .. code-block:: typescript
+
+    const MAC_RE = /^([0-9a-f]{2}[:-]){5}[0-9a-f]{2}$/i;
 
     export interface SensorRecord {
       sensor_index: number;
@@ -137,11 +145,21 @@ allow/block filtering before calling ``registerDevice()``:
       sensor: SensorRecord,
       postfix = ""
     ): string {
-      const macSuffix = sensor.mac_address
-        ? sensor.mac_address.toLowerCase().replace(/:/g, "-").slice(-8)
-        : String(sensor.sensor_index);
+      const rawName = sensor.name?.trim() ?? "";
+      let baseName: string;
 
-      const baseName = sensor.name?.trim() || `purple-air-${macSuffix}`;
+      if (MAC_RE.test(rawName)) {
+        const normalized = rawName.toLowerCase().replace(/:/g, "-").slice(-8);
+        baseName = `purple-air-${normalized}`;
+      } else if (rawName) {
+        baseName = rawName;
+      } else {
+        const macSuffix = sensor.mac_address
+          ? sensor.mac_address.toLowerCase().replace(/:/g, "-").slice(-8)
+          : String(sensor.sensor_index);
+        baseName = `purple-air-${macSuffix}`;
+      }
+
       return postfix ? `${baseName} ${postfix}` : baseName;
     }
 
@@ -177,18 +195,26 @@ Multi-Instance Postfixing & Docker Persistence
 If you run multiple Matterbridge instances on the same LAN (for example, one
 dedicated child bridge for outdoor monitors and another for indoor sensors):
 
-1. **Set ``namePostfix``**:
+1. **Custom Plugin Postfixing (Not a Built-In Setting)**:
 
-   - Configure a distinct ``namePostfix`` (such as ``(Outdoor)``) so mDNS
-     advertisements and Matter ``BridgedDeviceBasicInformation`` serial
-     numbers never collide across instances.
+   - Note that ``namePostfix`` above is an illustrative helper option for
+     custom plugin code—it is **not** a built-in configuration key consumed by
+     ``purpleair-matterbridge``'s endpoint factory, and appending a display
+     postfix alone does not isolate ``BridgedDeviceBasicInformation`` serial
+     numbers or mDNS advertisements. For multi-instance deployments, give each
+     Matterbridge instance its own bridge name, port, and persistent data
+     directory (and, if customizing the plugin, derive distinct ``serialNumber``
+     and ``uniqueId`` values as well).
 
-2. **Preserve ``network_mode: host`` and Volumes**:
+2. **Preserve ``network_mode: host`` and Mount ``/data``**:
 
    - Always run Docker with ``network_mode: host`` so mDNS (UDP port 5353) and
      IPv6 neighbor discovery packets reach Apple Home and Home Assistant.
-   - Persist ``/root/.matterbridge`` on a bind mount or named volume to retain
-     fabric certificates and endpoint mappings across upgrades.
+   - Because the ``purpleair-matterbridge`` Docker image sets ``HOME=/data``
+     and declares ``/data`` as its volume, mount a persistent bind mount or
+     named volume at ``/data`` (rather than only ``/root/.matterbridge``) so
+     Matter fabric certificates and endpoint mappings survive container
+     replacements and image upgrades.
 
 3. **Respect 32-Byte mDNS Name Limits**:
 
