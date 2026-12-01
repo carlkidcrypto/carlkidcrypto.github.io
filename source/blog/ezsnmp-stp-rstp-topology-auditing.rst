@@ -105,6 +105,7 @@ Here is the complete STP/RSTP auditor:
 
 .. code-block:: python
 
+    import argparse
     from concurrent.futures import ProcessPoolExecutor, as_completed
     from typing import Any, Dict, List
 
@@ -156,6 +157,7 @@ Here is the complete STP/RSTP auditor:
             retries=1,
             set_max_repeaters_to_num=25,
             print_enums_numerically=True,
+            print_timeticks_numerically=True,
         )
 
         report: Dict[str, Any] = {"host": host, "alerts": []}
@@ -169,6 +171,15 @@ Here is the complete STP/RSTP auditor:
                 OID_ROOT_COST,
                 OID_ROOT_PORT,
             ])
+
+            if any(
+                v.type in ("NOSUCHOBJECT", "NOSUCHINSTANCE", "ENDOFMIBVIEW")
+                for v in scalars
+            ):
+                report["alerts"].append(
+                    "BRIDGE-MIB STP scalars unavailable on agent"
+                )
+                return report
 
             time_since_tc_cs = safe_int(scalars[0].value)
             top_changes = safe_int(scalars[1].value)
@@ -210,6 +221,7 @@ Here is the complete STP/RSTP auditor:
             fwd_trans = {
                 v.index: safe_int(v.value)
                 for v in session.bulk_walk(OID_STP_FWD_TRANS)
+                if v.type not in ("NOSUCHOBJECT", "NOSUCHINSTANCE")
             }
 
             blocked_ports: List[str] = []
@@ -236,11 +248,13 @@ Here is the complete STP/RSTP auditor:
         return report
 
     def audit_campus_fleet(
-        hosts: List[str], expected_root_mac: str
+        hosts: List[str], expected_root_mac: str, community: str = "public"
     ) -> None:
         with ProcessPoolExecutor(max_workers=4) as pool:
             futures = {
-                pool.submit(audit_switch_stp, h, expected_root_mac): h
+                pool.submit(
+                    audit_switch_stp, h, expected_root_mac, community
+                ): h
                 for h in hosts
             }
             for fut in as_completed(futures):
@@ -252,7 +266,44 @@ Here is the complete STP/RSTP auditor:
                 for alert in res["alerts"]:
                     print(f"    [!] {alert}")
 
+    def parse_args() -> argparse.Namespace:
+        parser = argparse.ArgumentParser(
+            description="Audit campus switch STP/RSTP stability via BRIDGE-MIB."
+        )
+        parser.add_argument(
+            "--expected-root-mac",
+            required=True,
+            help="Expected STP root bridge MAC (e.g., aa:bb:cc:dd:ee:ff).",
+        )
+        parser.add_argument(
+            "--community",
+            default="public",
+            help="SNMPv2c community string (default: public).",
+        )
+        parser.add_argument(
+            "hosts",
+            nargs="+",
+            help="Switch hostnames or IP addresses to audit.",
+        )
+        return parser.parse_args()
+
+    if __name__ == "__main__":
+        args = parse_args()
+        audit_campus_fleet(
+            hosts=args.hosts,
+            expected_root_mac=args.expected_root_mac,
+            community=args.community,
+        )
+
 📥 `Download this script: audit_campus_fleet.py <https://raw.githubusercontent.com/carlkidcrypto/carlkidcrypto.github.io/main/example_scripts/ezsnmp-stp-rstp-topology-auditing/audit_campus_fleet.py>`_
+
+Run the downloaded script from the command line by supplying the expected STP
+root bridge MAC address and one or more switch hostnames or IP addresses:
+
+.. code-block:: bash
+
+    python3 audit_campus_fleet.py --expected-root-mac aa:bb:cc:dd:ee:ff \
+        --community public 10.0.1.10 10.0.1.11
 
 Best Practices for Layer 2 Stability Monitoring
 ===============================================
