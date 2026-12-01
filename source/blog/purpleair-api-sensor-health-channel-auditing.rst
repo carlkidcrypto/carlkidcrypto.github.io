@@ -42,8 +42,8 @@ fields to automate fleet-wide Quality Assurance / Quality Control (QA/QC)
 auditing.
 
 In this tutorial, we will inspect PurpleAir's dual-channel API fields, apply
-concentration-dependent EPA QA/QC agreement thresholds, and build an automated
-fleet auditor using ``PurpleAirReadAPI``.
+tutorial-specific concentration-dependent heuristic QA/QC agreement thresholds,
+and build an automated fleet auditor using ``PurpleAirReadAPI``.
 
 Understanding Dual-Channel Telemetry & Flags
 ============================================
@@ -72,8 +72,12 @@ example, if Channel A reads ``1.0 ug/m3`` and Channel B reads ``2.0 ug/m3``,
 the relative percent difference (RPD) is 66.7%, even though both lasers are
 within normal optical noise limits.
 
-Following US EPA (Barkjohn et al.) and community air-quality QA/QC conventions,
-a hybrid agreement rule evaluates both absolute and relative differences:
+For rapid, real-time fleet triage on instantaneous ``pm2.5_atm_a`` and
+``pm2.5_atm_b`` snapshots, this tutorial uses a **tutorial-specific heuristic**
+combining absolute and relative difference rules (note that the published US EPA
+Barkjohn et al. (2021) research QA/QC method operates on 24-hour ``cf=1``
+channel averages and rejects pairs whose difference exceeds both ``5 ug/m3`` and
+``61%``, whereas the heuristic below is tuned for stricter real-time alerting):
 
 1. **Low-Concentration Regime** (Mean PM2.5 <= 25 ug/m3):
 
@@ -157,7 +161,7 @@ monitored sensor group in a single API transaction and handle
             )
         except PurpleAirAPIError as err:
             print(f"[-] PurpleAir API error auditing group {group_id}: {err}")
-            return findings
+            raise
 
         headers = response.get("fields", [])
         for row in response.get("data", []):

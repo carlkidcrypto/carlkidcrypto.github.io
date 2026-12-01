@@ -58,7 +58,7 @@ def audit_sensor_group(read_key: str, group_id: int) -> List[Dict[str, Any]]:
         )
     except PurpleAirAPIError as err:
         print(f"[-] PurpleAir API error auditing group {group_id}: {err}")
-        return findings
+        raise
 
     headers = response.get("fields", [])
     for row in response.get("data", []):
