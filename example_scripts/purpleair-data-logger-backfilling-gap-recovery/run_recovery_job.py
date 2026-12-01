@@ -26,21 +26,41 @@ def find_gaps_pg(
 ) -> List[Tuple[int, datetime, datetime]]:
     cutoff = datetime.now(timezone.utc) - timedelta(days=lookback_days)
     sql = """
-        WITH ordered AS (
+        WITH last_before_cutoff AS (
+            SELECT DISTINCT ON (sensor_index)
+                sensor_index,
+                data_time_stamp
+            FROM pm2_5_fields
+            WHERE data_time_stamp < :cutoff
+            ORDER BY sensor_index, data_time_stamp DESC
+        ),
+        window_samples AS (
+            SELECT sensor_index, data_time_stamp
+            FROM last_before_cutoff
+            UNION ALL
+            SELECT sensor_index, data_time_stamp
+            FROM pm2_5_fields
+            WHERE data_time_stamp >= :cutoff
+        ),
+        ordered AS (
             SELECT
                 sensor_index,
-                time_stamp,
-                LEAD(time_stamp) OVER (
+                data_time_stamp,
+                LEAD(data_time_stamp) OVER (
                     PARTITION BY sensor_index
-                    ORDER BY time_stamp
+                    ORDER BY data_time_stamp
                 ) AS next_ts
-            FROM purpleair_sensor_data
-            WHERE time_stamp >= :cutoff
+            FROM window_samples
         )
-        SELECT sensor_index, time_stamp, next_ts
+        SELECT
+            sensor_index,
+            GREATEST(data_time_stamp, :cutoff) AS gap_start,
+            next_ts AS gap_end
         FROM ordered
-        WHERE next_ts - time_stamp > INTERVAL '15 minutes'
-        ORDER BY time_stamp ASC
+        WHERE next_ts IS NOT NULL
+          AND next_ts > :cutoff
+          AND next_ts - GREATEST(data_time_stamp, :cutoff) > INTERVAL '15 minutes'
+        ORDER BY gap_start ASC
     """
     rows = conn.run(sql, cutoff=cutoff)
     return [(int(r[0]), r[1], r[2]) for r in rows]
@@ -73,30 +93,51 @@ def backfill_gap(
     data_rows = payload.get("data", [])
     inserted = 0
 
-    insert_sql = """
-        INSERT INTO purpleair_sensor_data (
-            time_stamp, sensor_index, pm2_5_atm, pm2_5_cf_1,
-            temperature, humidity, pressure
+    insert_pm25_sql = """
+        INSERT INTO pm2_5_fields (
+            data_time_stamp, sensor_index, pm2_5_atm, pm2_5_cf_1
         ) VALUES (
-            :ts, :sid, :pm25_atm, :pm25_cf1, :temp, :hum, :pres
+            :ts, :sid, :pm25_atm, :pm25_cf1
         )
-        ON CONFLICT (time_stamp, sensor_index) DO NOTHING
+        ON CONFLICT (data_time_stamp, sensor_index) DO NOTHING
+        RETURNING 1
+    """
+    insert_env_sql = """
+        INSERT INTO environmental_fields (
+            data_time_stamp, sensor_index, temperature, humidity, pressure
+        ) VALUES (
+            :ts, :sid, :temp, :hum, :pres
+        )
+        ON CONFLICT (data_time_stamp, sensor_index) DO NOTHING
+        RETURNING 1
     """
 
-    for row in data_rows:
-        rec = dict(zip(headers, row))
-        ts = datetime.fromtimestamp(rec["time_stamp"], tz=timezone.utc)
-        conn.run(
-            insert_sql,
-            ts=ts,
-            sid=sensor_index,
-            pm25_atm=rec.get("pm2.5_atm"),
-            pm25_cf1=rec.get("pm2.5_cf_1"),
-            temp=rec.get("temperature"),
-            hum=rec.get("humidity"),
-            pres=rec.get("pressure"),
-        )
-        inserted += 1
+    conn.run("BEGIN")
+    try:
+        for row in data_rows:
+            rec = dict(zip(headers, row))
+            ts = datetime.fromtimestamp(rec["time_stamp"], tz=timezone.utc)
+            pm_res = conn.run(
+                insert_pm25_sql,
+                ts=ts,
+                sid=sensor_index,
+                pm25_atm=rec.get("pm2.5_atm"),
+                pm25_cf1=rec.get("pm2.5_cf_1"),
+            )
+            env_res = conn.run(
+                insert_env_sql,
+                ts=ts,
+                sid=sensor_index,
+                temp=rec.get("temperature"),
+                hum=rec.get("humidity"),
+                pres=rec.get("pressure"),
+            )
+            if pm_res or env_res:
+                inserted += 1
+        conn.run("COMMIT")
+    except Exception:
+        conn.run("ROLLBACK")
+        raise
 
     return inserted
 
