@@ -123,7 +123,7 @@ Here is a complete collector worker and SQLite persistence pipeline:
     import time
     from concurrent.futures import ProcessPoolExecutor, as_completed
     from datetime import datetime, timezone
-    from typing import Any, Dict, List
+    from typing import Any, Dict, List, Optional
 
     from ezsnmp import Session
     from ezsnmp.exceptions import ConnectionError, GenericError, TimeoutError
@@ -148,8 +148,8 @@ Here is a complete collector worker and SQLite persistence pipeline:
                     if_index TEXT NOT NULL,
                     if_descr TEXT,
                     oper_status INTEGER,
-                    in_octets INTEGER,
-                    out_octets INTEGER,
+                    in_octets TEXT,
+                    out_octets TEXT,
                     PRIMARY KEY (collected_at, host, if_index)
                 )
             """)
@@ -161,6 +161,12 @@ Here is a complete collector worker and SQLite persistence pipeline:
     def safe_int(val: Any, default: int = 0) -> int:
         digits = "".join(c for c in str(val) if c.isdigit() or c == "-")
         return int(digits) if digits and digits != "-" else default
+
+    def parse_counter64(varbind: Any) -> Optional[str]:
+        if varbind.type in ("NOSUCHOBJECT", "NOSUCHINSTANCE", "ENDOFMIBVIEW"):
+            return None
+        raw = str(varbind.value).strip()
+        return raw if raw.isdigit() else None
 
     def poll_device(target: Dict[str, Any]) -> List[tuple]:
         host = target["host"]
@@ -195,13 +201,14 @@ Here is a complete collector worker and SQLite persistence pipeline:
             opers = {
                 v.index: safe_int(v.value, 4)
                 for v in session.bulk_walk(OID_IF_OPER_STATUS)
+                if v.type not in ("NOSUCHOBJECT", "NOSUCHINSTANCE", "ENDOFMIBVIEW")
             }
             in_octs = {
-                v.index: safe_int(v.value)
+                v.index: parse_counter64(v)
                 for v in session.bulk_walk(OID_IF_HC_IN_OCTETS)
             }
             out_octs = {
-                v.index: safe_int(v.value)
+                v.index: parse_counter64(v)
                 for v in session.bulk_walk(OID_IF_HC_OUT_OCTETS)
             }
 
@@ -213,8 +220,8 @@ Here is a complete collector worker and SQLite persistence pipeline:
                     if_idx,
                     if_name,
                     opers.get(if_idx, 4),
-                    in_octs.get(if_idx, 0),
-                    out_octs.get(if_idx, 0),
+                    in_octs.get(if_idx),
+                    out_octs.get(if_idx),
                 ))
 
         except (TimeoutError, ConnectionError, GenericError) as err:
