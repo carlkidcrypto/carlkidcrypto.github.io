@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   build_and_deploy:
-    uses: carlkidcrypto/shared-workflows/.github/workflows/reusable_sphinx_build.yml@dd527027d62a8d89855427dab983e34eca4bfcb2
+    uses: carlkidcrypto/shared-workflows/.github/workflows/reusable_sphinx_build.yml@ccb67b7545acba86b6c7ac86d79bac3cd507b384
     with:
       docs-dir: '.'
       requirements-file: 'requirements.txt'
