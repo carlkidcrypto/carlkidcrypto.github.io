@@ -45,7 +45,7 @@ YAML.
 In this tutorial, we will examine the architecture of reusable
 ``workflow_call`` pipelines, design parameterized Python and Node.js CI
 templates, manage secrets and permissions safely, and version shared workflows
-using immutable release tags.
+using floating major release tags and immutable commit-SHA pins.
 
 How Reusable ``workflow_call`` Pipelines Work
 =============================================
@@ -68,10 +68,13 @@ automatically.
 Designing a Parameterized Python CI Workflow
 ============================================
 
-Below is a reusable workflow stored in
-``.github/workflows/python-ci.yml`` inside ``shared-workflows``. It accepts
-typed inputs for the Python matrix, optional system dependencies, and test
-commands:
+Below is an **illustrative** reusable workflow template that you can publish at
+``.github/workflows/python-ci.yml`` in your own shared-workflows repository and
+tag (for example, as ``v1``) or pin by commit SHA. It accepts typed inputs for
+the Python matrix, optional system dependencies, and test commands. (Note that
+the live ``carlkidcrypto/shared-workflows`` repository ships its own
+``reusable_tests_python.yml`` workflow parameterized with ``setup-cmd`` and
+``test-cmd`` inputs rather than ``python-ci.yml@v1``.)
 
 .. code-block:: yaml
 
@@ -143,7 +146,12 @@ Calling the Shared Workflow from Downstream Repos
 
 In a downstream repository such as ``ezsnmp_data_logger`` or
 ``purpleair_api``, the entire CI configuration shrinks to a concise caller file
-in ``.github/workflows/ci.yml``:
+in ``.github/workflows/ci.yml``. Replace ``<your-org>/shared-workflows`` with
+the owner and repository where you published and tagged the illustrative
+``python-ci.yml`` template above (or, to call the live
+``carlkidcrypto/shared-workflows`` repository directly, reference
+``reusable_tests_python.yml@<40-char-commit-sha>`` with its ``setup-cmd`` and
+``test-cmd`` inputs):
 
 .. code-block:: yaml
 
@@ -160,7 +168,9 @@ in ``.github/workflows/ci.yml``:
 
     jobs:
       ci:
-        uses: carlkidcrypto/shared-workflows/.github/workflows/python-ci.yml@v1
+        # Replace <your-org>/shared-workflows with your own repository;
+        # pin to a full 40-char commit SHA for strict immutability.
+        uses: <your-org>/shared-workflows/.github/workflows/python-ci.yml@v1
         with:
           python-versions: '["3.11", "3.12", "3.13"]'
           apt-packages: "libsnmp-dev snmp"
@@ -186,12 +196,16 @@ Modifying a shared workflow on ``main`` immediately impacts every repository
 that points to ``@main``. To prevent broken builds across your entire
 portfolio:
 
-1. **Pin Callers to Semantic Major Tags**:
+1. **Distinguish Floating Major Tags from Immutable Commit-SHA Pins**:
 
-   - Tag stable releases in ``shared-workflows`` (e.g., ``v1.2.0``) and move
-     a floating major tag (``v1``) only after verifying backward compatibility.
-   - Use ``@v2`` when introducing breaking input renames or dropping legacy
-     Python versions.
+   - **Immutable commit-SHA pins** (``@<40-char-sha>``) guarantee that a
+     caller's workflow code cannot change without an explicit caller-side PR,
+     making them the recommended default for supply-chain security.
+   - **Floating major tags** (e.g., moving ``v1`` across backward-compatible
+     ``v1.x.y`` releases and cutting ``@v2`` for breaking changes) are mutable
+     by design: they trade immutability for automatic rollouts when you
+     explicitly want downstream repos to pick up compatible fixes without
+     updating every caller.
 
 2. **Centralize Trusted Publishing (OIDC)**:
 
