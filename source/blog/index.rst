@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Automated Database Schema Migrations with Alembic & TimescaleDB
+      :link: purpleair-data-logger-alembic-schema-migrations
+      :link-type: doc
+
+      Configure Alembic with postgresql+pg8000, author lock-safe migrations for TimescaleDB hypertables, and automate pre-flight schema upgrades in Docker and CI/CD.
+
+      +++
+      📅 *December 2, 2026* • ⏱️ *7 min read* • `PurpleAir` `Alembic` `TimescaleDB` `PostgreSQL`
+
    .. grid-item-card:: 📖 Exporting PurpleAir Telemetry to GeoJSON and Pandas DataFrames
       :link: purpleair-api-geojson-pandas-export
       :link-type: doc
