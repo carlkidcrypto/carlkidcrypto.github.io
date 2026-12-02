@@ -17,6 +17,8 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   ezsnmp-calsemver-versioning-transition
+
    ezsnmp-stp-rstp-topology-auditing
 
    shared-workflows-reusable-github-actions-cicd
@@ -61,6 +63,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Adopting CalSemVer: ezsnmp's Transition to SemVer-Compliant CalVer
+      :link: ezsnmp-calsemver-versioning-transition
+      :link-type: doc
+
+      Learn why ``ezsnmp`` transitioned from ``2.x`` SemVer to PEP 440-compliant ``YYYY.M.D`` CalSemVer, how prereleases and ``release_tools`` work, and how to pin dependencies safely in production.
+
+      +++
+      📅 *November 26, 2026* • ⏱️ *7 min read* • `ezsnmp` `CalSemVer` `CalVer` `Packaging`
 
    .. grid-item-card:: 📖 Auditing Spanning Tree (STP/RSTP) Stability with ezsnmp
       :link: ezsnmp-stp-rstp-topology-auditing
