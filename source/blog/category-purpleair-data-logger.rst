@@ -20,6 +20,8 @@ Articles
    :maxdepth: 1
    :hidden:
 
+   purpleair-data-logger-alembic-schema-migrations
+
    purpleair-data-logger-backfilling-gap-recovery
 
    purpleair-data-logger-multiarch-docker-edge
@@ -31,6 +33,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Automated Database Schema Migrations with Alembic & TimescaleDB
+      :link: purpleair-data-logger-alembic-schema-migrations
+      :link-type: doc
+
+      Configure Alembic with postgresql+pg8000, author lock-safe migrations for TimescaleDB hypertables, and automate pre-flight schema upgrades in Docker and CI/CD.
+
+      +++
+      📅 *December 2, 2026* • ⏱️ *7 min read* • `PurpleAir` `Alembic` `TimescaleDB` `PostgreSQL`
 
    .. grid-item-card:: 📖 Automated Data Backfilling & Gap Recovery with purpleair_data_logger
       :link: purpleair-data-logger-backfilling-gap-recovery
