@@ -17,9 +17,11 @@ OID_IF_DESCR = "1.3.6.1.2.1.2.2.1.2"
 OID_HC_IN_OCTETS = "1.3.6.1.2.1.31.1.1.1.6"
 OID_HC_OUT_OCTETS = "1.3.6.1.2.1.31.1.1.1.10"
 
+
 def safe_int(val: Any, default: int = 0) -> int:
     digits = "".join(c for c in str(val) if c.isdigit() or c == "-")
     return int(digits) if digits and digits != "-" else default
+
 
 def poll_switch(host: str, community: str = "public") -> List[dict]:
     ts = datetime.now(timezone.utc)
@@ -77,6 +79,7 @@ def poll_switch(host: str, community: str = "public") -> List[dict]:
 
     return rows
 
+
 def ingest_fleet(hosts: List[str]) -> None:
     batch: List[dict] = []
     with ProcessPoolExecutor(max_workers=4) as pool:
@@ -95,7 +98,7 @@ def ingest_fleet(hosts: List[str]) -> None:
         database=os.environ.get("DB_NAME", "net_telemetry"),
     )
     try:
-        insert_sql = '''
+        insert_sql = """
             INSERT INTO snmp_interface_counters (
                 time_stamp, host, if_index, if_descr,
                 sys_uptime_cs, in_octets, out_octets
@@ -104,7 +107,7 @@ def ingest_fleet(hosts: List[str]) -> None:
                 :uptime, :in_oct, :out_oct
             )
             ON CONFLICT (time_stamp, host, if_index) DO NOTHING
-        '''
+        """
         for row in batch:
             conn.run(insert_sql, **row)
         print(f"[+] Inserted {len(batch)} interface counter samples.")
