@@ -74,6 +74,33 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Automated Database Schema Migrations with Alembic & TimescaleDB
+      :link: purpleair-data-logger-alembic-schema-migrations
+      :link-type: doc
+
+      Configure Alembic with postgresql+pg8000, author lock-safe migrations for TimescaleDB hypertables, and automate pre-flight schema upgrades in Docker and CI/CD.
+
+      +++
+      📅 *December 2, 2026* • ⏱️ *7 min read* • `PurpleAir` `Alembic` `TimescaleDB` `PostgreSQL`
+
+   .. grid-item-card:: 📖 Exporting PurpleAir Telemetry to GeoJSON and Pandas DataFrames
+      :link: purpleair-api-geojson-pandas-export
+      :link-type: doc
+
+      Fetch regional PurpleAir sensor telemetry into typed Pandas DataFrames, compute EPA PM2.5 AQI categories, and serialize valid RFC 7946 GeoJSON for GIS pipelines.
+
+      +++
+      📅 *December 1, 2026* • ⏱️ *7 min read* • `PurpleAir` `Python` `GeoJSON` `Pandas`
+
+   .. grid-item-card:: 📖 Automated PyPI & Docker Releases with OIDC Trusted Publishing
+      :link: shared-workflows-oidc-pypi-docker-releases
+      :link-type: doc
+
+      Eliminate static release secrets by centralizing PyPI OIDC Trusted Publishing and multi-architecture Docker Buildx GHCR releases inside reusable GitHub Actions workflows.
+
+      +++
+      📅 *November 30, 2026* • ⏱️ *7 min read* • `GitHub Actions` `OIDC` `PyPI` `Docker`
+
    .. grid-item-card:: 📖 Standalone Cross-Platform Wheels: Zero External Deps in ezsnmp
       :link: ezsnmp-standalone-cross-platform-wheels
       :link-type: doc

@@ -17,8 +17,8 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   shared-workflows-oidc-pypi-docker-releases
    ezsnmp-standalone-cross-platform-wheels
-
    ezsnmp-calsemver-versioning-transition
 
    ezsnmp-stp-rstp-topology-auditing
@@ -65,6 +65,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Automated PyPI & Docker Releases with OIDC Trusted Publishing
+      :link: shared-workflows-oidc-pypi-docker-releases
+      :link-type: doc
+
+      Eliminate static release secrets by centralizing PyPI OIDC Trusted Publishing and multi-architecture Docker Buildx GHCR releases inside reusable GitHub Actions workflows.
+
+      +++
+      📅 *November 30, 2026* • ⏱️ *7 min read* • `GitHub Actions` `OIDC` `PyPI` `Docker`
 
    .. grid-item-card:: 📖 Standalone Cross-Platform Wheels: Zero External Deps in ezsnmp
       :link: ezsnmp-standalone-cross-platform-wheels
