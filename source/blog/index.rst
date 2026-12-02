@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Automated PyPI & Docker Releases with OIDC Trusted Publishing
+      :link: shared-workflows-oidc-pypi-docker-releases
+      :link-type: doc
+
+      Eliminate static release secrets by centralizing PyPI OIDC Trusted Publishing and multi-architecture Docker Buildx GHCR releases inside reusable GitHub Actions workflows.
+
+      +++
+      📅 *November 30, 2026* • ⏱️ *7 min read* • `GitHub Actions` `OIDC` `PyPI` `Docker`
+
    .. grid-item-card:: 📖 Auditing Spanning Tree (STP/RSTP) Stability with ezsnmp
       :link: ezsnmp-stp-rstp-topology-auditing
       :link-type: doc
