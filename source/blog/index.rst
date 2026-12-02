@@ -101,6 +101,15 @@ All Posts
       +++
       📅 *November 30, 2026* • ⏱️ *7 min read* • `GitHub Actions` `OIDC` `PyPI` `Docker`
 
+   .. grid-item-card:: 📖 What's New & Fixed in the ezsnmp 2026 Beta Cycle
+      :link: ezsnmp-2026-beta-whats-new-and-fixed
+      :link-type: doc
+
+      Review the C++17 runtime upgrades, Net-SNMP 5.10 migration, per-session OID formatting, IPv6 validation, and Valgrind CI hardening from the 2026 beta cycle through the stable ``v2026.11.28`` release.
+
+      +++
+      📅 *November 28, 2026* • ⏱️ *8 min read* • `ezsnmp` `Net-SNMP` `C++17` `Valgrind`
+
    .. grid-item-card:: 📖 Standalone Cross-Platform Wheels: Zero External Deps in ezsnmp
       :link: ezsnmp-standalone-cross-platform-wheels
       :link-type: doc
