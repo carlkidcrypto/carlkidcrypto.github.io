@@ -17,6 +17,8 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   ezsnmp-standalone-cross-platform-wheels
+
    ezsnmp-calsemver-versioning-transition
 
    ezsnmp-stp-rstp-topology-auditing
@@ -63,6 +65,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Standalone Cross-Platform Wheels: Zero External Deps in ezsnmp
+      :link: ezsnmp-standalone-cross-platform-wheels
+      :link-type: doc
+
+      Explore how ``ezsnmp`` bundles Net-SNMP 5.10 and OpenSSL inside standalone binary wheels across Linux, macOS ARM64, and Windows using ``build_utils.py`` and ``cibuildwheel``.
+
+      +++
+      📅 *November 27, 2026* • ⏱️ *7 min read* • `ezsnmp` `Wheels` `Net-SNMP` `Packaging`
 
    .. grid-item-card:: 📖 Adopting CalSemVer: ezsnmp's Transition to SemVer-Compliant CalVer
       :link: ezsnmp-calsemver-versioning-transition
