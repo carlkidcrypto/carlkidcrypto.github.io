@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Exporting PurpleAir Telemetry to GeoJSON and Pandas DataFrames
+      :link: purpleair-api-geojson-pandas-export
+      :link-type: doc
+
+      Fetch regional PurpleAir sensor telemetry into typed Pandas DataFrames, compute EPA PM2.5 AQI categories, and serialize valid RFC 7946 GeoJSON for GIS pipelines.
+
+      +++
+      📅 *December 1, 2026* • ⏱️ *7 min read* • `PurpleAir` `Python` `GeoJSON` `Pandas`
+
    .. grid-item-card:: 📖 Automated PyPI & Docker Releases with OIDC Trusted Publishing
       :link: shared-workflows-oidc-pypi-docker-releases
       :link-type: doc
