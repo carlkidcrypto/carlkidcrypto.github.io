@@ -19,6 +19,7 @@ QUERY_FIELDS = [
     "confidence",
 ]
 
+
 def fetch_region_dataframe(
     read_key: str,
     nwlng: float,
@@ -36,7 +37,7 @@ def fetch_region_dataframe(
             selng=selng,
             selat=selat,
             location_type=0,  # Outdoor sensors only
-            max_age=3600,     # Active within the last hour
+            max_age=3600,  # Active within the last hour
         )
     except PurpleAirAPIError as err:
         print(f"[-] PurpleAir API request failed: {err}")
@@ -56,6 +57,7 @@ def fetch_region_dataframe(
             df[col] = pd.to_numeric(df[col], errors="coerce")
 
     return df
+
 
 if __name__ == "__main__":
     key = os.environ["PURPLEAIR_READ_KEY"]

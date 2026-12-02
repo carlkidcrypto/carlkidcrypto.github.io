@@ -7,6 +7,7 @@ import json
 from typing import Any, Dict
 import pandas as pd
 
+
 def classify_pm25(pm25: float) -> str:
     if pm25 <= 9.0:
         return "Good"
@@ -19,6 +20,7 @@ def classify_pm25(pm25: float) -> str:
     if pm25 <= 225.4:
         return "Very Unhealthy"
     return "Hazardous"
+
 
 def dataframe_to_geojson(df: pd.DataFrame) -> Dict[str, Any]:
     features = []
@@ -51,6 +53,7 @@ def dataframe_to_geojson(df: pd.DataFrame) -> Dict[str, Any]:
         "type": "FeatureCollection",
         "features": features,
     }
+
 
 def export_geojson(df: pd.DataFrame, output_path: str) -> None:
     collection = dataframe_to_geojson(df)
