@@ -101,6 +101,15 @@ All Posts
       +++
       📅 *November 30, 2026* • ⏱️ *7 min read* • `GitHub Actions` `OIDC` `PyPI` `Docker`
 
+   .. grid-item-card:: 📖 Standalone Cross-Platform Wheels: Zero External Deps in ezsnmp
+      :link: ezsnmp-standalone-cross-platform-wheels
+      :link-type: doc
+
+      Explore how ``ezsnmp`` bundles Net-SNMP 5.10 and OpenSSL inside standalone binary wheels across Linux, macOS ARM64, and Windows using ``build_utils.py`` and ``cibuildwheel``.
+
+      +++
+      📅 *November 27, 2026* • ⏱️ *7 min read* • `ezsnmp` `Wheels` `Net-SNMP` `Packaging`
+
    .. grid-item-card:: 📖 Adopting CalSemVer: ezsnmp's Transition to SemVer-Compliant CalVer
       :link: ezsnmp-calsemver-versioning-transition
       :link-type: doc
