@@ -19,7 +19,7 @@ High-Throughput SNMP Counter Ingestion into TimescaleDB
 .. note::
 
    * **Published:** November 29, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini 4 Neon, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 7 minutes
    * **Tags:** `ezsnmp` • `ezsnmp_data_logger` • `TimescaleDB` • `PostgreSQL` • `SNMP` • `Telemetry`
 
