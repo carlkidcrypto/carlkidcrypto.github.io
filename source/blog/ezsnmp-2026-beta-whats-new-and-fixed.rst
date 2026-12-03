@@ -19,7 +19,7 @@ What's New & Fixed in the ezsnmp 2026 Beta Cycle
 .. note::
 
    * **Published:** November 28, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini 4 Neon, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 8 minutes
    * **Tags:** `ezsnmp` • `Net-SNMP` • `Python` • `C++17` • `IPv6` • `Valgrind` • `Release Notes`
 
