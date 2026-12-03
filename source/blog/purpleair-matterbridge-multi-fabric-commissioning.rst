@@ -19,7 +19,7 @@ Multi-Fabric Commissioning: Sharing PurpleAir Matterbridge with Apple Home and G
 .. note::
 
    * **Published:** November 14, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `PurpleAir` • `Matterbridge` • `Matter` • `Apple-Home` • `Google-Home` • `Multi-Fabric`
 

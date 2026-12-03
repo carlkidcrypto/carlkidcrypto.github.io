@@ -19,7 +19,7 @@ Cross-Platform Installation & Troubleshooting ezsnmp Builds
 .. note::
 
    * **Published:** October 16, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 6 minutes
    * **Tags:** `Python` • `Networking` • `DevOps` • `ezsnmp` • `Packaging` • `Troubleshooting`
 

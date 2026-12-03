@@ -19,7 +19,7 @@ Automated TimescaleDB & PostgreSQL Ingestion for PurpleAir Sensors
 .. note::
 
    * **Published:** November 05, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `PurpleAir` • `TimescaleDB` • `PostgreSQL` • `Python` • `IoT` • `Air-Quality` • `Data-Logger`
 

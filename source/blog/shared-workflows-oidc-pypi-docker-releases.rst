@@ -19,7 +19,7 @@ Automated PyPI & Docker Releases with OIDC Trusted Publishing
 .. note::
 
    * **Published:** November 30, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 7 minutes
    * **Tags:** `GitHub Actions` • `OIDC` • `PyPI` • `Docker` • `Shared Workflows` • `CI/CD` • `Security`
 

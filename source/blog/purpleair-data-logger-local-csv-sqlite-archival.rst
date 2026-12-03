@@ -19,7 +19,7 @@ Local Sensor Polling & Offline CSV/SQLite Archival with purpleair_data_logger
 .. note::
 
    * **Published:** November 9, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `PurpleAir` • `Python` • `SQLite` • `CSV` • `Edge-Computing` • `IoT` • `Air-Quality`
 

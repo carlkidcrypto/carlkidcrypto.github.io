@@ -19,7 +19,7 @@ Auditing BGP EVPN and VXLAN Overlay Fabric Health with ezsnmp
 .. note::
 
    * **Published:** November 11, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `ezsnmp` • `Python` • `SNMP` • `BGP` • `EVPN` • `VXLAN` • `Networking` • `Telemetry`
 

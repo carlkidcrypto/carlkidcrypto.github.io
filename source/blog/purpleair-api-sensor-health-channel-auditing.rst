@@ -19,7 +19,7 @@ Automated Sensor Health Auditing with purpleair_api
 .. note::
 
    * **Published:** November 22, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 7 minutes
    * **Tags:** `Purpleair` • `Python` • `Api` • `Qaqc` • `Air-Quality` • `Iot` • `Open-Source`
 
