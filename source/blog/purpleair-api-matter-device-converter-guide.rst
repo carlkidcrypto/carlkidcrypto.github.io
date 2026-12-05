@@ -19,7 +19,7 @@ Working with the Matter Device Converter: Mapping Sensor Data to Matter 1.5.1 Cl
 .. note::
 
    * **Published:** November 12, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `PurpleAir` • `Python` • `Matter` • `IoT` • `Smart-Home` • `Air-Quality` • `Open-Source`
 

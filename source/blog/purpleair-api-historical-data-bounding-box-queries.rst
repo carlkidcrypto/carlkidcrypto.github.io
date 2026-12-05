@@ -19,7 +19,7 @@ Historical Sensor Data Extraction and Bounding Box Geographic Queries with purpl
 .. note::
 
    * **Published:** November 8, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `Purpleair` • `Python` • `Api` • `Open-Source` • `Gis` • `Environmental-Data` • `Air-Quality`
 

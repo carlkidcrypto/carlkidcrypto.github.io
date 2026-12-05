@@ -19,7 +19,7 @@ Working with MIBs in ezsnmp: OID Translation & Enterprise MIBs
 .. note::
 
    * **Published:** October 17, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `Python` • `Snmp` • `Mibs` • `Net-Snmp` • `Ezsnmp` • `Network-Monitoring`
 

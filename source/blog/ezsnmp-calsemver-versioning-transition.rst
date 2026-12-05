@@ -19,7 +19,7 @@ Adopting CalSemVer: ezsnmp's Transition to SemVer-Compliant CalVer
 .. note::
 
    * **Published:** November 26, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 7 minutes
    * **Tags:** `ezsnmp` • `CalSemVer` • `CalVer` • `SemVer` • `Python` • `Packaging` • `PEP 440`
 

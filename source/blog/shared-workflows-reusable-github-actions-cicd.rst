@@ -19,7 +19,7 @@ Standardizing Multi-Repo CI/CD with Reusable GitHub Actions
 .. note::
 
    * **Published:** November 21, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 7 minutes
    * **Tags:** `Github-Actions` • `Cicd` • `Shared-Workflows` • `Python` • `Nodejs` • `Devops`
 

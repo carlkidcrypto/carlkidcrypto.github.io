@@ -19,7 +19,7 @@ Bridging PurpleAir Air Quality Sensors into Smart Home Matter Ecosystems
 .. note::
 
    * **Published:** November 6, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `Purpleair` • `Matter` • `Smart-Home` • `Home-Assistant` • `Apple-Home` • `Iot`
 
