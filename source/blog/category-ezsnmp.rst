@@ -18,6 +18,7 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :hidden:
 
    shared-workflows-oidc-pypi-docker-releases
+   ezsnmp-data-logger-timescaledb-counter-ingestion
    ezsnmp-2026-beta-whats-new-and-fixed
    ezsnmp-standalone-cross-platform-wheels
    ezsnmp-calsemver-versioning-transition
@@ -75,6 +76,15 @@ Articles
 
       +++
       📅 *November 30, 2026* • ⏱️ *7 min read* • `GitHub Actions` `OIDC` `PyPI` `Docker`
+
+   .. grid-item-card:: 📖 High-Throughput SNMP Counter Ingestion into TimescaleDB
+      :link: ezsnmp-data-logger-timescaledb-counter-ingestion
+      :link-type: doc
+
+      Design a TimescaleDB hypertable pipeline for ``ezsnmp_data_logger`` with process-isolated ``ezsnmp`` workers, ``pg8000`` ingestion, reboot-safe ``LAG()`` bandwidth math, and native compression policies.
+
+      +++
+      📅 *November 29, 2026* • ⏱️ *7 min read* • `ezsnmp` `ezsnmp_data_logger` `TimescaleDB` `PostgreSQL`
 
    .. grid-item-card:: 📖 What's New & Fixed in the ezsnmp 2026 Beta Cycle
       :link: ezsnmp-2026-beta-whats-new-and-fixed
