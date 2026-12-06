@@ -19,7 +19,7 @@ Getting Started with ezsnmp_data_logger: SNMP Telemetry Pipelines
 .. note::
 
    * **Published:** November 20, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 7 minutes
    * **Tags:** `Ezsnmp` • `Ezsnmp_Data_Logger` • `Python` • `Snmp` • `Timescaledb` • `Sqlite` • `Telemetry`
 

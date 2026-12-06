@@ -19,7 +19,7 @@ Exporting PurpleAir Telemetry to GeoJSON and Pandas DataFrames
 .. note::
 
    * **Published:** December 1, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 7 minutes
    * **Tags:** `PurpleAir` • `Python` • `GeoJSON` • `Pandas` • `GIS` • `Air Quality` • `Open Source`
 

@@ -19,7 +19,7 @@ C++17 Under the Hood: Inside ezsnmp's Native Architecture
 .. note::
 
    * **Published:** October 21, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `Python` • `Cpp` • `C++17` • `Snmp` • `Net-Snmp` • `Ezsnmp` • `Performance`
 

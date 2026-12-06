@@ -19,7 +19,7 @@ Mastering SNMPv3 with ezsnmp: USM, AuthPriv, and EngineID Tips
 .. note::
 
    * **Published:** October 14, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `Python` • `Networking` • `SNMP` • `SNMPv3` • `ezsnmp` • `Security`
 

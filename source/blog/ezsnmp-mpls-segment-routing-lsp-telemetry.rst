@@ -19,7 +19,7 @@ MPLS & Segment Routing LSP Telemetry: Label Switched Path Auditing with ezsnmp
 .. note::
 
    * **Published:** November 7, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `Ezsnmp` • `Python` • `Snmp` • `Mpls` • `Segment-Routing` • `Networking` • `Telemetry`
 
