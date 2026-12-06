@@ -20,6 +20,8 @@ Articles
    :maxdepth: 1
    :hidden:
 
+   purpleair-matterbridge-ci-mock-testing
+
    purpleair-matterbridge-device-naming-and-filtering
 
    purpleair-matterbridge-websocket-event-driven-updates
@@ -31,6 +33,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Automated CI/CD Testing & Mock Validation for Matterbridge Plugins
+      :link: purpleair-matterbridge-ci-mock-testing
+      :link-type: doc
+
+      Developing a smart home plugin for `Matterbridge <https://github.com/Luligu/matterbridge>`_ introduces a unique testing challenge. Manually commissioning a...
+
+      +++
+      📅 *December 3, 2026* • ⏱️ *7 min read* • `Purpleair` `Matter` `Matterbridge` `Testing`
 
    .. grid-item-card:: 📖 Customizing Matter Bridge Device Naming & Sensor Filtering
       :link: purpleair-matterbridge-device-naming-and-filtering
