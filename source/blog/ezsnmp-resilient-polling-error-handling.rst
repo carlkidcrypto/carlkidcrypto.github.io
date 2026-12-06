@@ -19,7 +19,7 @@ Resilient SNMP Polling with ezsnmp: Timeouts, Retries & Errors
 .. note::
 
    * **Published:** October 19, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `Python` • `Snmp` • `Reliability` • `Error-Handling` • `Ezsnmp` • `Devops`
 

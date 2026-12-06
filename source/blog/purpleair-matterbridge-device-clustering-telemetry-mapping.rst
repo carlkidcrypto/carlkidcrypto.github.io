@@ -19,7 +19,7 @@ Matter Device Clustering & Sensor Telemetry Mapping for Smart Homes
 .. note::
 
    * **Published:** November 10, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `PurpleAir` • `Matter` • `Smart-Home` • `IoT` • `Home-Assistant` • `Apple-Home` • `Standards`
 

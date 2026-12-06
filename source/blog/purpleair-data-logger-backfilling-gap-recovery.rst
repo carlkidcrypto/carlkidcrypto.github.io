@@ -19,7 +19,7 @@ Automated Data Backfilling & Gap Recovery with purpleair_data_logger
 .. note::
 
    * **Published:** November 23, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 7 minutes
    * **Tags:** `Purpleair` • `Python` • `Timescaledb` • `Sqlite` • `Data-Logger` • `Recovery`
 

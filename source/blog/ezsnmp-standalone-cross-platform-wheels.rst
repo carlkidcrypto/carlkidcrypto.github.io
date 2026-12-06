@@ -19,7 +19,7 @@ Standalone Cross-Platform Wheels: Zero External Deps in ezsnmp
 .. note::
 
    * **Published:** November 27, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 7 minutes
    * **Tags:** `ezsnmp` • `Python` • `Wheels` • `Net-SNMP` • `SWIG` • `cibuildwheel` • `Packaging`
 

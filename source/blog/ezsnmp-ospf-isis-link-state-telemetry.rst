@@ -19,7 +19,7 @@ OSPF & IS-IS Link-State Telemetry: Neighbor Auditing in ezsnmp
 .. note::
 
    * **Published:** November 01, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `Python` • `Snmp` • `Ospf` • `Is-Is` • `Link-State` • `Routing` • `Ezsnmp`
 

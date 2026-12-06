@@ -19,7 +19,7 @@ First-Hop Redundancy Monitoring: VRRP & HSRP with ezsnmp
 .. note::
 
    * **Published:** November 03, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `Python` • `Snmp` • `Vrrp` • `Hsrp` • `Fhrp` • `High-Availability` • `Ezsnmp`
 

@@ -19,7 +19,7 @@ Real-Time QoS Telemetry: Auditing Differentiated Services (DiffServ) & Queue Dro
 .. note::
 
    * **Published:** November 15, 2026
-   * **Authors:** Written by Gemini 3.8 Flash, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
    * **Estimated Reading Time:** 5 minutes
    * **Tags:** `ezsnmp` • `Python` • `SNMP` • `QoS` • `DiffServ` • `Networking` • `Telemetry` • `Open-Source`
 
