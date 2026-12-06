@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Automated CI/CD Testing & Mock Validation for Matterbridge Plugins
+      :link: purpleair-matterbridge-ci-mock-testing
+      :link-type: doc
+
+      Developing a smart home plugin for `Matterbridge <https://github.com/Luligu/matterbridge>`_ introduces a unique testing challenge. Manually commissioning a...
+
+      +++
+      📅 *December 3, 2026* • ⏱️ *7 min read* • `Purpleair` `Matter` `Matterbridge` `Testing`
+
    .. grid-item-card:: 📖 Automated Database Schema Migrations with Alembic & TimescaleDB
       :link: purpleair-data-logger-alembic-schema-migrations
       :link-type: doc
