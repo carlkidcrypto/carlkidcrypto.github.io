@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Performance Profiling & Memory Optimization on Raspberry Pi
+      :link: purpleair-matterbridge-raspberry-pi-optimization
+      :link-type: doc
+
+      Profile Node.js V8 heap usage, cap memory with NODE_OPTIONS and Docker limits, and reduce Matter attribute write churn for purpleair-matterbridge on Raspberry Pi.
+
+      +++
+      📅 *December 9, 2026* • ⏱️ *7 min read* • `PurpleAir` `Matter` `Matterbridge` `Raspberry-Pi`
+
    .. grid-item-card:: 📖 Real-Time Particulate Spike Alerting with PostgreSQL LISTEN/NOTIFY
       :link: purpleair-data-logger-postgres-listen-notify-alerts
       :link-type: doc

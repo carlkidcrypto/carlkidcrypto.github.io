@@ -20,6 +20,7 @@ Articles
    :maxdepth: 1
    :hidden:
 
+   purpleair-matterbridge-raspberry-pi-optimization
    purpleair-matterbridge-ci-mock-testing
 
    purpleair-matterbridge-device-naming-and-filtering
@@ -33,6 +34,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Performance Profiling & Memory Optimization on Raspberry Pi
+      :link: purpleair-matterbridge-raspberry-pi-optimization
+      :link-type: doc
+
+      Profile Node.js V8 heap usage, cap memory with NODE_OPTIONS and Docker limits, and reduce Matter attribute write churn for purpleair-matterbridge on Raspberry Pi.
+
+      +++
+      📅 *December 9, 2026* • ⏱️ *7 min read* • `PurpleAir` `Matter` `Matterbridge` `Raspberry-Pi`
 
    .. grid-item-card:: 📖 Automated CI/CD Testing & Mock Validation for Matterbridge Plugins
       :link: purpleair-matterbridge-ci-mock-testing
