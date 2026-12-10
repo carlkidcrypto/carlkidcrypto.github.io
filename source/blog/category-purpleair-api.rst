@@ -20,6 +20,7 @@ Articles
    :maxdepth: 1
    :hidden:
 
+   purpleair-api-epa-wildfire-calibration
    purpleair-api-geojson-pandas-export
 
    purpleair-api-sensor-health-channel-auditing
@@ -33,6 +34,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Building EPA & Wildfire Smoke Calibration Pipelines with purpleair_api
+      :link: purpleair-api-epa-wildfire-calibration
+      :link-type: doc
+
+      Implement US EPA Barkjohn et al. and wildfire smoke piecewise PM2.5 calibration equations and 2024 AQI calculations in Python with purpleair_api.
+
+      +++
+      📅 *December 7, 2026* • ⏱️ *7 min read* • `PurpleAir` `Python` `EPA` `Calibration`
 
    .. grid-item-card:: 📖 Exporting PurpleAir Telemetry to GeoJSON and Pandas DataFrames
       :link: purpleair-api-geojson-pandas-export
