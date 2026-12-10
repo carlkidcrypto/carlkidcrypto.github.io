@@ -20,6 +20,7 @@ Articles
    :maxdepth: 1
    :hidden:
 
+   purpleair-data-logger-postgres-listen-notify-alerts
    purpleair-data-logger-alembic-schema-migrations
 
    purpleair-data-logger-backfilling-gap-recovery
@@ -33,6 +34,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Real-Time Particulate Spike Alerting with PostgreSQL LISTEN/NOTIFY
+      :link: purpleair-data-logger-postgres-listen-notify-alerts
+      :link-type: doc
+
+      Build real-time PM2.5 particulate spike alerts for purpleair_data_logger using PostgreSQL LISTEN/NOTIFY triggers on pm2_5_fields, pg8000.native, and monotonic cooldowns.
+
+      +++
+      📅 *December 8, 2026* • ⏱️ *7 min read* • `PurpleAir` `PostgreSQL` `TimescaleDB` `Webhooks`
 
    .. grid-item-card:: 📖 Automated Database Schema Migrations with Alembic & TimescaleDB
       :link: purpleair-data-logger-alembic-schema-migrations
