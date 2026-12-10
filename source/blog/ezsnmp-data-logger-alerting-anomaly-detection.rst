@@ -1,15 +1,15 @@
 .. meta::
-   :description: Collecting SNMP counters into SQLite or TimescaleDB with `ezsnmp_data_logger <https://github.com/carlkidcrypto/ezsnmp_data_logger>`_ gives you a durable...
-   :keywords: Ezsnmp, Ezsnmp_Data_Logger, Timescaledb, Alerting, Anomaly, Python, Python, ezsnmp, Networking, DevOps
+   :description: Build reboot-safe TimescaleDB anomaly queries and monotonic cooldown alerting in Python for ezsnmp_data_logger SNMP interface telemetry.
+   :keywords: ezsnmp, ezsnmp_data_logger, TimescaleDB, Alerting, Anomaly Detection, Python, Networking, DevOps
    :author: Carlos Santos (@carlkidcrypto)
    :property=og:title: Automated Alerting & Anomaly Detection with ezsnmp_data_logger
-   :property=og:description: Collecting SNMP counters into SQLite or TimescaleDB with `ezsnmp_data_logger <https://github.com/carlkidcrypto/ezsnmp_data_logger>`_ gives you a durable...
+   :property=og:description: Build reboot-safe TimescaleDB anomaly queries and monotonic cooldown alerting in Python for ezsnmp_data_logger SNMP interface telemetry.
    :property=og:type: article
    :property=og:url: https://carlkidcrypto.github.io/blog/ezsnmp-data-logger-alerting-anomaly-detection.html
    :property=og:image: https://carlkidcrypto.github.io/_static/logo.png
    :name=twitter:card: summary
    :name=twitter:title: Automated Alerting & Anomaly Detection with ezsnmp_data_logger
-   :name=twitter:description: Collecting SNMP counters into SQLite or TimescaleDB with `ezsnmp_data_logger <https://github.com/carlkidcrypto/ezsnmp_data_logger>`_ gives you a durable...
+   :name=twitter:description: Build reboot-safe TimescaleDB anomaly queries and monotonic cooldown alerting in Python for ezsnmp_data_logger SNMP interface telemetry.
    :name=twitter:image: https://carlkidcrypto.github.io/_static/logo.png
 
 ==============================================================

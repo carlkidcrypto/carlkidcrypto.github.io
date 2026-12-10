@@ -14,7 +14,6 @@ import pg8000.native
 COOLDOWN_SECONDS = 900.0  # 15-minute suppression window
 _last_alert_monotonic: Dict[Tuple[str, str], float] = {}
 
-
 def should_notify(host: str, iface: str) -> bool:
     now = time.monotonic()
     key = (host, iface)
@@ -23,7 +22,6 @@ def should_notify(host: str, iface: str) -> bool:
         return False
     _last_alert_monotonic[key] = now
     return True
-
 
 def send_webhook_alert(webhook_url: str, text: str) -> None:
     payload = json.dumps({"text": text}).encode("utf-8")
@@ -37,7 +35,6 @@ def send_webhook_alert(webhook_url: str, text: str) -> None:
         if resp.status >= 400:
             raise RuntimeError(f"Webhook returned HTTP {resp.status}")
 
-
 def evaluate_saturation_alerts(threshold_mbps: float = 800.0) -> None:
     conn = pg8000.native.Connection(
         user=os.environ["DB_USER"],
@@ -48,7 +45,7 @@ def evaluate_saturation_alerts(threshold_mbps: float = 800.0) -> None:
     )
     webhook_url = os.environ["ALERT_WEBHOOK_URL"]
 
-    query = """
+    query = '''
         WITH deltas AS (
             SELECT
                 time_stamp,
@@ -72,7 +69,7 @@ def evaluate_saturation_alerts(threshold_mbps: float = 800.0) -> None:
         FROM deltas
         WHERE d_in >= 0 AND d_up >= 0 AND d_sec > 0
           AND time_stamp >= NOW() - INTERVAL '3 minutes'
-    """
+    '''
 
     try:
         for host, iface, rx_mbps in conn.run(query):
@@ -86,7 +83,6 @@ def evaluate_saturation_alerts(threshold_mbps: float = 800.0) -> None:
                 print(msg)
     finally:
         conn.close()
-
 
 if __name__ == "__main__":
     evaluate_saturation_alerts()
