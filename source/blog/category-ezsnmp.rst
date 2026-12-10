@@ -17,6 +17,8 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   ezsnmp-data-logger-alerting-anomaly-detection
+
    ezsnmp-snmpv3-sha256-aes128-security
 
    shared-workflows-oidc-pypi-docker-releases
@@ -69,6 +71,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Automated Alerting & Anomaly Detection with ezsnmp_data_logger
+      :link: ezsnmp-data-logger-alerting-anomaly-detection
+      :link-type: doc
+
+      Collecting SNMP counters into SQLite or TimescaleDB with `ezsnmp_data_logger <https://github.com/carlkidcrypto/ezsnmp_data_logger>`_ gives you a durable...
+
+      +++
+      📅 *December 5, 2026* • ⏱️ *7 min read* • `Ezsnmp` `Ezsnmp_Data_Logger` `Timescaledb` `Alerting`
 
    .. grid-item-card:: 📖 Securing SNMPv3 Telemetry: SHA-256 & AES-128 with ezsnmp
       :link: ezsnmp-snmpv3-sha256-aes128-security
