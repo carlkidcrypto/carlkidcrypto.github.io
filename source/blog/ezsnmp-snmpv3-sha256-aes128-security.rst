@@ -1,6 +1,6 @@
 .. meta::
    :description: SNMPv1 and SNMPv2c transmit community strings—and every polled interface counter, routing table, and configuration OID—in unencrypted cleartext over UDP...
-   :keywords: Ezsnmp, Python, Snmpv3, Security, Sha256, Aes128, Vrf, Telemetry, Python, ezsnmp, Networking, DevOps
+   :keywords: ezsnmp, Python, SNMPv3, Security, SHA-256, AES-128, VRF, Telemetry, Networking, DevOps
    :author: Carlos Santos (@carlkidcrypto)
    :property=og:title: Securing SNMPv3 Telemetry: SHA-256 & AES-128 with ezsnmp
    :property=og:description: SNMPv1 and SNMPv2c transmit community strings—and every polled interface counter, routing table, and configuration OID—in unencrypted cleartext over UDP...
@@ -62,9 +62,15 @@ Key Localization & EngineID Discovery
 Before encrypting a PDU, Net-SNMP performs an automatic **EngineID discovery**
 handshake with the target router. It combines your configured passphrases with
 the router's unique ``snmpEngineID`` to derive localized authentication and
-privacy keys. If EngineID discovery fails (for example, due to an ACL drop or
-mismatched credentials), ``ezsnmp`` raises ``ezsnmp.exceptions.ConnectionError``
-or ``TimeoutError``.
+privacy keys. To bypass repeated EngineID discovery round-trips across polling
+cycles, supply ``security_engine_id`` explicitly on ``Session(...)``.
+
+Per **RFC 3414**, network agents silently discard invalid USM packets (wrong
+passphrase or unknown username) to prevent oracle attacks. Bad credentials or
+ACL drops therefore manifest as ``ezsnmp.exceptions.TimeoutError``, while
+``ConnectionError`` covers transport/EngineID setup failures and
+``GenericError`` handles syntax, MIB resolution, or unsupported security
+parameters.
 
 Configuring an SNMPv3 ``authPriv`` Session
 ==========================================
@@ -80,13 +86,13 @@ committing them into source control:
     from ezsnmp.exceptions import (
         ConnectionError,
         GenericError,
-        PacketError,
         TimeoutError,
     )
 
     def create_snmpv3_session(
         host: str,
         context_name: str = "",
+        security_engine_id: str = "",
     ) -> Session:
         return Session(
             hostname=host,
@@ -97,6 +103,7 @@ committing them into source control:
             auth_passphrase=os.environ.get("SNMPV3_AUTH_PASS", "AuthPassphrase123!"),
             privacy_protocol="AES",
             privacy_passphrase=os.environ.get("SNMPV3_PRIV_PASS", "PrivPassphrase123!"),
+            security_engine_id=security_engine_id,
             context_name=context_name,
             timeout=3,
             retries=2,
@@ -105,15 +112,15 @@ committing them into source control:
         )
 
     def fetch_system_identity(host: str) -> None:
-        session = create_snmpv3_session(host)
         try:
-            # Unpack scalar Result tuple from session.get()
-            results = session.get(["1.3.6.1.2.1.1.5.0", "1.3.6.1.2.1.1.3.0"])
-            sys_name = results[0]
-            sys_uptime = results[1]
+            with create_snmpv3_session(host) as session:
+                # Unpack scalar Result tuple from session.get()
+                results = session.get(["1.3.6.1.2.1.1.5.0", "1.3.6.1.2.1.1.3.0"])
+                sys_name = results[0]
+                sys_uptime = results[1]
 
-            if sys_name.type not in ("NOSUCHOBJECT", "NOSUCHINSTANCE"):
-                print(f"[+] {host} -> {sys_name.value} ({sys_uptime.value})")
+                if sys_name.type not in ("NOSUCHOBJECT", "NOSUCHINSTANCE"):
+                    print(f"[+] {host} -> {sys_name.value} ({sys_uptime.value})")
         except (TimeoutError, ConnectionError, GenericError) as err:
             print(f"[-] SNMPv3 authPriv query failed on {host}: {err}")
 
@@ -134,19 +141,34 @@ passing ``context_name`` to ``Session(...)``:
 
 .. code-block:: python
 
+    import os
     from typing import Dict
+    from ezsnmp import Session
+    from ezsnmp.exceptions import ConnectionError, GenericError, TimeoutError
 
     OID_IF_DESCR = "1.3.6.1.2.1.2.2.1.2"
-    OID_IP_ADDR_TABLE = "1.3.6.1.2.1.4.20.1.1"
 
     def poll_vrf_interfaces(host: str, vrf_context: str) -> Dict[str, str]:
-        session = create_snmpv3_session(host, context_name=vrf_context)
         interfaces: Dict[str, str] = {}
 
         try:
-            for var in session.bulk_walk(OID_IF_DESCR):
-                if var.type not in ("NOSUCHOBJECT", "NOSUCHINSTANCE"):
-                    interfaces[var.index] = var.value
+            with Session(
+                hostname=host,
+                version=3,
+                security_level="authPriv",
+                security_username=os.environ.get("SNMPV3_USER", "netops_ro"),
+                auth_protocol="SHA256",
+                auth_passphrase=os.environ.get("SNMPV3_AUTH_PASS", "AuthPassphrase123!"),
+                privacy_protocol="AES",
+                privacy_passphrase=os.environ.get("SNMPV3_PRIV_PASS", "PrivPassphrase123!"),
+                context_name=vrf_context,
+                timeout=3,
+                retries=2,
+                set_max_repeaters_to_num=25,
+            ) as session:
+                for var in session.bulk_walk(OID_IF_DESCR):
+                    if var.type not in ("NOSUCHOBJECT", "NOSUCHINSTANCE"):
+                        interfaces[var.index] = var.value
         except (TimeoutError, ConnectionError, GenericError) as err:
             print(f"[-] VRF '{vrf_context}' walk failed on {host}: {err}")
 
@@ -168,7 +190,7 @@ Production Security & Concurrency Rules
 
    - RFC 3414 requires SNMPv3 authentication and privacy passphrases to be at
      least 8 characters long, though production standards should enforce 16+
-     random characters for both ``auth_password`` and ``privacy_password``.
+     random characters for both ``auth_passphrase`` and ``privacy_passphrase``.
 
 3. **Pair USM with Management ACLs**:
 
