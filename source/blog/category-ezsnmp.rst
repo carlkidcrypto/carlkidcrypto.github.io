@@ -17,6 +17,8 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   ezsnmp-snmpv3-sha256-aes128-security
+
    shared-workflows-oidc-pypi-docker-releases
    ezsnmp-data-logger-timescaledb-counter-ingestion
    ezsnmp-2026-beta-whats-new-and-fixed
@@ -67,6 +69,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Securing SNMPv3 Telemetry: SHA-256 & AES-128 with ezsnmp
+      :link: ezsnmp-snmpv3-sha256-aes128-security
+      :link-type: doc
+
+      SNMPv1 and SNMPv2c transmit community strings—and every polled interface counter, routing table, and configuration OID—in unencrypted cleartext over UDP...
+
+      +++
+      📅 *December 4, 2026* • ⏱️ *7 min read* • `Ezsnmp` `Python` `Snmpv3` `Security`
 
    .. grid-item-card:: 📖 Automated PyPI & Docker Releases with OIDC Trusted Publishing
       :link: shared-workflows-oidc-pypi-docker-releases

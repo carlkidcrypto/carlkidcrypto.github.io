@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Securing SNMPv3 Telemetry: SHA-256 & AES-128 with ezsnmp
+      :link: ezsnmp-snmpv3-sha256-aes128-security
+      :link-type: doc
+
+      SNMPv1 and SNMPv2c transmit community strings—and every polled interface counter, routing table, and configuration OID—in unencrypted cleartext over UDP...
+
+      +++
+      📅 *December 4, 2026* • ⏱️ *7 min read* • `Ezsnmp` `Python` `Snmpv3` `Security`
+
    .. grid-item-card:: 📖 Automated CI/CD Testing & Mock Validation for Matterbridge Plugins
       :link: purpleair-matterbridge-ci-mock-testing
       :link-type: doc
