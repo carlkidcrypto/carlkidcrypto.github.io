@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Building EPA & Wildfire Smoke Calibration Pipelines with purpleair_api
+      :link: purpleair-api-epa-wildfire-calibration
+      :link-type: doc
+
+      Implement US EPA Barkjohn et al. and wildfire smoke piecewise PM2.5 calibration equations and 2024 AQI calculations in Python with purpleair_api.
+
+      +++
+      📅 *December 7, 2026* • ⏱️ *7 min read* • `PurpleAir` `Python` `EPA` `Calibration`
+
    .. grid-item-card:: 📖 Automated Security Scanning Across Multi-Repo GitHub Actions
       :link: shared-workflows-security-scanning-cicd
       :link-type: doc
