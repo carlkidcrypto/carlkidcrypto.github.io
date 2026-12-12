@@ -17,6 +17,7 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   shared-workflows-security-scanning-cicd
    ezsnmp-data-logger-alerting-anomaly-detection
 
    ezsnmp-snmpv3-sha256-aes128-security
@@ -71,6 +72,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Automated Security Scanning Across Multi-Repo GitHub Actions
+      :link: shared-workflows-security-scanning-cicd
+      :link-type: doc
+
+      Centralize CodeQL static analysis, pip-audit, Bandit, and npm audit in reusable GitHub Actions workflows with least-privilege SARIF uploads and Dependabot grouping.
+
+      +++
+      📅 *December 6, 2026* • ⏱️ *7 min read* • `GitHub-Actions` `Security` `CodeQL` `Dependabot`
 
    .. grid-item-card:: 📖 Automated Alerting & Anomaly Detection with ezsnmp_data_logger
       :link: ezsnmp-data-logger-alerting-anomaly-detection
