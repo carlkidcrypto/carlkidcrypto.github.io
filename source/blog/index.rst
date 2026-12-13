@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Automated Linting & Wheel Smoke Tests in CI/CD
+      :link: shared-workflows-pr-linting-wheel-smoke-tests
+      :link-type: doc
+
+      Centralize Python linting, C++ clang-format checks, and cross-platform wheel smoke tests in reusable GitHub Actions workflow_call templates pinned by commit SHA.
+
+      +++
+      📅 *December 12, 2026* • ⏱️ *7 min read* • `Shared-Workflows` `Github-Actions` `Ruff` `Clang-Format`
+
    .. grid-item-card:: 📖 Performance Profiling & Memory Optimization on Raspberry Pi
       :link: purpleair-matterbridge-raspberry-pi-optimization
       :link-type: doc
