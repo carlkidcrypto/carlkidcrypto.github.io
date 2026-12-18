@@ -17,6 +17,8 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   ezsnmp-data-logger-prometheus-exporter
+
    ezsnmp-multivendor-ifmib-normalization
 
    shared-workflows-security-scanning-cicd
@@ -74,6 +76,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Exposing Fleet SNMP Telemetry with a Prometheus Exporter
+      :link: ezsnmp-data-logger-prometheus-exporter
+      :link-type: doc
+
+      Expose fleet SNMP telemetry from ezsnmp_data_logger to Prometheus using scrape-safe metric caches, if_index labels, and bounded cardinality.
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `ezsnmp_data_logger` `ezsnmp` `Prometheus` `Observability`
 
    .. grid-item-card:: 📖 Reconciling Multi-Vendor IF-MIB Quirks with ezsnmp
       :link: ezsnmp-multivendor-ifmib-normalization
