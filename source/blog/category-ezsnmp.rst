@@ -18,6 +18,7 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :hidden:
 
    ezsnmp-data-logger-polling-schedules-sqlite-wal
+   ezsnmp-multivendor-ifmib-normalization
 
    shared-workflows-security-scanning-cicd
    ezsnmp-data-logger-alerting-anomaly-detection
@@ -83,6 +84,15 @@ Articles
 
       +++
       📅 *December 11, 2026* • ⏱️ *7 min read* • `Ezsnmp_Data_Logger` `Ezsnmp` `Snmp` `Sqlite`
+
+   .. grid-item-card:: 📖 Reconciling Multi-Vendor IF-MIB Quirks with ezsnmp
+      :link: ezsnmp-multivendor-ifmib-normalization
+      :link-type: doc
+
+      Build a multi-vendor IF-MIB normalizer with ezsnmp across Cisco IOS-XE, Arista EOS, and Juniper Junos using safe type parsing and ProcessPoolExecutor fleet polling.
+
+      +++
+      📅 *December 10, 2026* • ⏱️ *8 min read* • `Ezsnmp` `Snmp` `If-Mib` `Cisco`
 
    .. grid-item-card:: 📖 Automated Security Scanning Across Multi-Repo GitHub Actions
       :link: shared-workflows-security-scanning-cicd
