@@ -83,6 +83,15 @@ All Posts
       +++
       📅 *December 12, 2026* • ⏱️ *7 min read* • `Shared-Workflows` `Github-Actions` `Ruff` `Clang-Format`
 
+   .. grid-item-card:: 📖 Reconciling Multi-Vendor IF-MIB Quirks with ezsnmp
+      :link: ezsnmp-multivendor-ifmib-normalization
+      :link-type: doc
+
+      Build a multi-vendor IF-MIB normalizer with ezsnmp across Cisco IOS-XE, Arista EOS, and Juniper Junos using safe type parsing and ProcessPoolExecutor fleet polling.
+
+      +++
+      📅 *December 10, 2026* • ⏱️ *8 min read* • `Ezsnmp` `Snmp` `If-Mib` `Cisco`
+
    .. grid-item-card:: 📖 Performance Profiling & Memory Optimization on Raspberry Pi
       :link: purpleair-matterbridge-raspberry-pi-optimization
       :link-type: doc
