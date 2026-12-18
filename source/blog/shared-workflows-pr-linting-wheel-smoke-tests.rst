@@ -92,27 +92,31 @@ Notice how ``clang-format`` runs only when ``cpp-source-dir`` is non-empty:
       python-lint:
         runs-on: ubuntu-24.04
         steps:
-          - uses: actions/checkout@v4
-          - uses: actions/setup-python@v5
+          - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+          - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
             with:
               python-version: ${{ inputs.python-version }}
           - name: Install Ruff
             run: python -m pip install --no-cache-dir ruff==0.8.2
           - name: Run Ruff lint and format check
+            env:
+              PYTHON_SOURCE_DIR: ${{ inputs.python-source-dir }}
             run: |
-              ruff check ${{ inputs.python-source-dir }}
-              ruff format --check ${{ inputs.python-source-dir }}
+              ruff check "$PYTHON_SOURCE_DIR"
+              ruff format --check "$PYTHON_SOURCE_DIR"
 
       cpp-format:
         if: inputs.cpp-source-dir != ''
         runs-on: ubuntu-24.04
         steps:
-          - uses: actions/checkout@v4
+          - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
           - name: Install clang-format
             run: sudo apt-get update && sudo apt-get install -y clang-format
           - name: Check C++ formatting
+            env:
+              CPP_SOURCE_DIR: ${{ inputs.cpp-source-dir }}
             run: |
-              find ${{ inputs.cpp-source-dir }} \
+              find "$CPP_SOURCE_DIR" \
                 -type f \( -name "*.cpp" -o -name "*.hpp" -o -name "*.h" \) \
                 -exec clang-format --dry-run --Werror {} +
 
@@ -153,14 +157,18 @@ Cross-Platform Wheel Smoke Tests
 ================================
 
 Passing unit tests inside a build container does not guarantee that a built
-wheel installs cleanly on a fresh Linux, macOS, or Windows host. A reusable
-wheel integration workflow (such as ``reusable_wheel_integration.yml``)
-downloads the built ``.whl`` artifact, creates an isolated virtual environment,
-and runs a zero-dependency import and metadata smoke test:
+wheel installs cleanly on a fresh Linux, macOS, or Windows host. An
+illustrative PR-artifact smoke-test template (shown below) downloads the built
+``.whl`` artifact, creates an isolated virtual environment, and runs a
+zero-dependency import and metadata check. (In `carlkidcrypto/shared-workflows
+<https://github.com/carlkidcrypto/shared-workflows>`_, the production
+``reusable_wheel_integration.yml`` workflow extends this pattern by installing
+published PyPI or TestPyPI wheels and running ``verify_wheel_install.py``
+across vanilla OS runners and Debian Docker containers.)
 
 .. code-block:: yaml
 
-    # .github/workflows/reusable_wheel_integration.yml
+    # .github/workflows/reusable_wheel_smoke_test.yml
     name: Reusable Wheel Smoke Test
 
     on:
@@ -188,17 +196,20 @@ and runs a zero-dependency import and metadata smoke test:
         runs-on: ${{ matrix.os }}
         steps:
           - name: Download built wheels
-            uses: actions/download-artifact@v4
+            uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
             with:
               name: ${{ inputs.artifact-name }}
               path: dist/
 
-          - uses: actions/setup-python@v5
+          - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
             with:
               python-version: "3.12"
 
           - name: Install wheel and verify import
             shell: bash
+            env:
+              PACKAGE_NAME: ${{ inputs.package-name }}
+              IMPORT_NAME: ${{ inputs.import-name }}
             run: |
               python -m venv .smoke-venv
               if [ -f ".smoke-venv/Scripts/activate" ]; then
@@ -207,13 +218,16 @@ and runs a zero-dependency import and metadata smoke test:
                 source .smoke-venv/bin/activate
               fi
               python -m pip install --no-index --find-links=dist/ \
-                "${{ inputs.package-name }}"
+                "$PACKAGE_NAME"
               python - << 'EOF'
               import importlib
               import importlib.metadata as meta
+              import os
 
-              mod = importlib.import_module("${{ inputs.import-name }}")
-              ver = meta.version("${{ inputs.package-name }}")
+              import_name = os.environ["IMPORT_NAME"]
+              package_name = os.environ["PACKAGE_NAME"]
+              mod = importlib.import_module(import_name)
+              ver = meta.version(package_name)
               print(f"Verified {mod.__name__}=={ver}")
               EOF
 
