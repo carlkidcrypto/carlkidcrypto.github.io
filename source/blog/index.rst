@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Dynamic Sensor Discovery Without Re-Commissioning in purpleair-matterbridge
+      :link: purpleair-matterbridge-dynamic-sensor-discovery
+      :link-type: doc
+
+      Add or retire PurpleAir sensors at runtime in purpleair-matterbridge while keeping Matter fabric NOCs and endpoint IDs intact.
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `purpleair-matterbridge` `Matterbridge` `Matter` `TypeScript`
+
    .. grid-item-card:: 📖 Reconciling Multi-Vendor IF-MIB Quirks with ezsnmp
       :link: ezsnmp-multivendor-ifmib-normalization
       :link-type: doc
