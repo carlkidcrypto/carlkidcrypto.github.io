@@ -141,7 +141,10 @@ commit them in one batched transaction:
         digits = "".join(c for c in str(val) if c.isdigit() or c == "-")
         if not digits or digits == "-":
             return None
-        return int(digits)
+        try:
+            return int(digits)
+        except ValueError:
+            return None
 
 
     def poll_host(target: dict[str, str]) -> list[tuple]:
@@ -153,7 +156,7 @@ commit them in one batched transaction:
                 version=3,
                 security_level="authPriv",
                 security_username=target["user"],
-                auth_protocol="SHA256",
+                auth_protocol="SHA-256",
                 auth_passphrase=target["auth_pass"],
                 privacy_protocol="AES",
                 privacy_passphrase=target["priv_pass"],
@@ -245,36 +248,39 @@ on a monotonic cadence (for example, once every hour):
         poll_deadline = time.monotonic()
         prune_deadline = time.monotonic() + prune_interval_s
 
-        with ProcessPoolExecutor(max_workers=4) as pool:
-            while True:
-                now = time.monotonic()
-                if now < poll_deadline:
-                    time.sleep(poll_deadline - now)
+        try:
+            with ProcessPoolExecutor(max_workers=4) as pool:
+                while True:
+                    now = time.monotonic()
+                    if now < poll_deadline:
+                        time.sleep(poll_deadline - now)
 
-                futures = [pool.submit(poll_host, t) for t in targets]
-                batch: list[tuple] = []
-                for fut in as_completed(futures):
-                    batch.extend(fut.result())
+                    futures = [pool.submit(poll_host, t) for t in targets]
+                    batch: list[tuple] = []
+                    for fut in as_completed(futures):
+                        batch.extend(fut.result())
 
-                if batch:
-                    conn.executemany(
-                        """
-                        INSERT OR IGNORE INTO if_counters (
-                            ts_utc, host, if_index, sys_uptime,
-                            hc_in_octets, hc_out_octets
-                        ) VALUES (?, ?, ?, ?, ?, ?);
-                        """,
-                        batch,
-                    )
-                    conn.commit()
+                    if batch:
+                        conn.executemany(
+                            """
+                            INSERT OR IGNORE INTO if_counters (
+                                ts_utc, host, if_index, sys_uptime,
+                                hc_in_octets, hc_out_octets
+                            ) VALUES (?, ?, ?, ?, ?, ?);
+                            """,
+                            batch,
+                        )
+                        conn.commit()
 
-                if time.monotonic() >= prune_deadline:
-                    prune_and_checkpoint(conn, retention_days=30)
-                    prune_deadline = next_tick(
-                        prune_deadline, prune_interval_s
-                    )
+                    if time.monotonic() >= prune_deadline:
+                        prune_and_checkpoint(conn, retention_days=30)
+                        prune_deadline = next_tick(
+                            prune_deadline, prune_interval_s
+                        )
 
-                poll_deadline = next_tick(poll_deadline, poll_interval_s)
+                    poll_deadline = next_tick(poll_deadline, poll_interval_s)
+        finally:
+            conn.close()
 
 📥 `Download this script: 04_run_scheduler.py <https://raw.githubusercontent.com/carlkidcrypto/carlkidcrypto.github.io/main/example_scripts/ezsnmp-data-logger-polling-schedules-sqlite-wal/04_run_scheduler.py>`_
 

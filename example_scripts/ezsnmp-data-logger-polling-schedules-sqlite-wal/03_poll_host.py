@@ -15,7 +15,10 @@ def safe_int(val: object) -> int | None:
     digits = "".join(c for c in str(val) if c.isdigit() or c == "-")
     if not digits or digits == "-":
         return None
-    return int(digits)
+    try:
+        return int(digits)
+    except ValueError:
+        return None
 
 
 def poll_host(target: dict[str, str]) -> list[tuple]:
@@ -27,7 +30,7 @@ def poll_host(target: dict[str, str]) -> list[tuple]:
             version=3,
             security_level="authPriv",
             security_username=target["user"],
-            auth_protocol="SHA256",
+            auth_protocol="SHA-256",
             auth_passphrase=target["auth_pass"],
             privacy_protocol="AES",
             privacy_passphrase=target["priv_pass"],

@@ -13,8 +13,7 @@ def open_telemetry_db(db_path: Path) -> sqlite3.Connection:
     conn.execute("PRAGMA synchronous=NORMAL;")
     conn.execute("PRAGMA busy_timeout=5000;")
     conn.execute("PRAGMA temp_store=MEMORY;")
-    conn.execute(
-        """
+    conn.execute("""
         CREATE TABLE IF NOT EXISTS if_counters (
             ts_utc INTEGER NOT NULL,
             host TEXT NOT NULL,
@@ -24,13 +23,10 @@ def open_telemetry_db(db_path: Path) -> sqlite3.Connection:
             hc_out_octets TEXT,
             PRIMARY KEY (host, if_index, ts_utc)
         ) WITHOUT ROWID;
-        """
-    )
-    conn.execute(
-        """
+        """)
+    conn.execute("""
         CREATE INDEX IF NOT EXISTS idx_if_counters_ts
         ON if_counters (ts_utc);
-        """
-    )
+        """)
     conn.commit()
     return conn
