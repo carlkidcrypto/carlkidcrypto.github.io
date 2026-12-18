@@ -43,11 +43,7 @@ def audit_cell(
     else:
         status = "healthy"
 
-    mean_pm = (
-        round(sum(trusted_pm) / trusted_count, 2)
-        if trusted_pm
-        else None
-    )
+    mean_pm = round(sum(trusted_pm) / trusted_count, 2) if trusted_pm else None
     return CellAuditReport(
         cell_id=cell.cell_id,
         total_sensors=len(sensors),
@@ -76,9 +72,7 @@ def run_regional_audit(
         last_req = time.monotonic()
         try:
             sensors = fetch_cell_sensors(client, cell)
-            reports.append(
-                audit_cell(cell, sensors, now_utc=int(time.time()))
-            )
+            reports.append(audit_cell(cell, sensors, now_utc=int(time.time())))
         except PurpleAirAPIError as exc:
             print(f"Cell {cell.cell_id} failed: {exc}")
             reports.append(

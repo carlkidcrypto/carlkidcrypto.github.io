@@ -7,10 +7,7 @@ import time
 from purpleair_api.PurpleAirAPIError import PurpleAirAPIError
 from purpleair_api.PurpleAirReadAPI import PurpleAirReadAPI
 
-AUDIT_FIELDS = (
-    "sensor_index,name,latitude,longitude,"
-    "last_seen,confidence,pm2.5_atm"
-)
+AUDIT_FIELDS = "name,latitude,longitude,last_seen,confidence,pm2.5_atm"
 
 
 def fetch_cell_sensors(
@@ -26,6 +23,8 @@ def fetch_cell_sensors(
         selat=cell.selat,
         location_type=0,
     )
+    if not payload:
+        return []
     field_names = payload.get("fields", [])
     raw_rows = payload.get("data", [])
     return [dict(zip(field_names, row)) for row in raw_rows]

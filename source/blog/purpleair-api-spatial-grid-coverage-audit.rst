@@ -50,7 +50,8 @@ Subdividing a regional bounding box ``(nwlng, nwlat, selng, selat)`` into an
 
 2. **Predictable Request Budgets**:
 
-   - Requesting only the seven fields needed for coverage auditing keeps
+   - Requesting only the six fields needed for coverage auditing
+     (``sensor_index`` is always returned automatically by PurpleAir) keeps
      PurpleAir API point consumption low and response payloads compact.
 
 3. **Isolated Fault Handling**:
@@ -132,8 +133,7 @@ seconds regardless of NTP clock adjustments:
     from purpleair_api.PurpleAirReadAPI import PurpleAirReadAPI
 
     AUDIT_FIELDS = (
-        "sensor_index,name,latitude,longitude,"
-        "last_seen,confidence,pm2.5_atm"
+        "name,latitude,longitude,last_seen,confidence,pm2.5_atm"
     )
 
 
@@ -150,6 +150,8 @@ seconds regardless of NTP clock adjustments:
             selat=cell.selat,
             location_type=0,
         )
+        if not payload:
+            return []
         field_names = payload.get("fields", [])
         raw_rows = payload.get("data", [])
         return [dict(zip(field_names, row)) for row in raw_rows]
