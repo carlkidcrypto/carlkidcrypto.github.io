@@ -17,6 +17,7 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   shared-workflows-multi-registry-tag-releases
    ezsnmp-data-logger-polling-schedules-sqlite-wal
    ezsnmp-multivendor-ifmib-normalization
 
@@ -75,6 +76,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Coordinating Multi-Registry Releases from One Tag
+      :link: shared-workflows-multi-registry-tag-releases
+      :link-type: doc
+
+      Orchestrate PyPI, npm, NuGet, and Homebrew releases from a single Git tag using reusable GitHub Actions workflows, least-privilege OIDC environments, and git-chglog release notes.
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `shared-workflows` `GitHub-Actions` `OIDC` `Release-Engineering`
 
    .. grid-item-card:: 📖 Multi-Device SNMP Polling & SQLite WAL Retention
       :link: ezsnmp-data-logger-polling-schedules-sqlite-wal
