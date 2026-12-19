@@ -17,6 +17,7 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   ezsnmp-data-logger-polling-schedules-sqlite-wal
    ezsnmp-multivendor-ifmib-normalization
 
    shared-workflows-security-scanning-cicd
@@ -74,6 +75,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Multi-Device SNMP Polling & SQLite WAL Retention
+      :link: ezsnmp-data-logger-polling-schedules-sqlite-wal
+      :link-type: doc
+
+      Design a drift-free multi-device SNMP polling loop with ezsnmp, ProcessPoolExecutor isolation, SQLite WAL mode, and automated retention checkpointing.
+
+      +++
+      📅 *December 11, 2026* • ⏱️ *7 min read* • `Ezsnmp_Data_Logger` `Ezsnmp` `Snmp` `Sqlite`
 
    .. grid-item-card:: 📖 Reconciling Multi-Vendor IF-MIB Quirks with ezsnmp
       :link: ezsnmp-multivendor-ifmib-normalization
