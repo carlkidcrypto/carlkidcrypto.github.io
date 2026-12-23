@@ -17,6 +17,7 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   ezsnmp-data-logger-multi-sink-routing
    ezsnmp-ip-sla-synthetic-latency-telemetry
    shared-workflows-multi-registry-tag-releases
    ezsnmp-dual-stack-arp-nd-auditing
@@ -80,6 +81,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Multi-Sink Routing in ezsnmp_data_logger
+      :link: ezsnmp-data-logger-multi-sink-routing
+      :link-type: doc
+
+      Build a bounded multi-sink router in ezsnmp_data_logger that fans out SNMP batches to TimescaleDB, JSONL, and CSV with backpressure.
+
+      +++
+      📅 *December 23, 2026* • ⏱️ *8 min read* • `ezsnmp_data_logger` `ezsnmp` `TimescaleDB` `pg8000`
 
    .. grid-item-card:: 📖 IP SLA & Synthetic Latency Probe Telemetry with ezsnmp
       :link: ezsnmp-ip-sla-synthetic-latency-telemetry
