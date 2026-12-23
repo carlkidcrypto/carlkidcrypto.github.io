@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 IP SLA & Synthetic Latency Probe Telemetry with ezsnmp
+      :link: ezsnmp-ip-sla-synthetic-latency-telemetry
+      :link-type: doc
+
+      Poll Cisco IP SLA RTT, jitter, and packet-loss telemetry from CISCO-RTTMON-MIB with ezsnmp using ProcessPoolExecutor and SNMPv3.
+
+      +++
+      📅 *December 22, 2026* • ⏱️ *8 min read* • `ezsnmp` `IP SLA` `CISCO-RTTMON-MIB` `WAN`
+
    .. grid-item-card:: 📖 Hysteresis-Driven Air Purifier & ERV Automations
       :link: purpleair-matterbridge-hysteresis-automations
       :link-type: doc

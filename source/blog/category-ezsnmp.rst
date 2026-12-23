@@ -17,6 +17,7 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   ezsnmp-ip-sla-synthetic-latency-telemetry
    shared-workflows-multi-registry-tag-releases
    ezsnmp-dual-stack-arp-nd-auditing
    ezsnmp-data-logger-prometheus-exporter
@@ -79,6 +80,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 IP SLA & Synthetic Latency Probe Telemetry with ezsnmp
+      :link: ezsnmp-ip-sla-synthetic-latency-telemetry
+      :link-type: doc
+
+      Poll Cisco IP SLA RTT, jitter, and packet-loss telemetry from CISCO-RTTMON-MIB with ezsnmp using ProcessPoolExecutor and SNMPv3.
+
+      +++
+      📅 *December 22, 2026* • ⏱️ *8 min read* • `ezsnmp` `IP SLA` `CISCO-RTTMON-MIB` `WAN`
 
    .. grid-item-card:: 📖 Coordinating Multi-Registry Releases from One Tag
       :link: shared-workflows-multi-registry-tag-releases
