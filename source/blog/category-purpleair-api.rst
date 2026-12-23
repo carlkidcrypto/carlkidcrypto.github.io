@@ -20,6 +20,8 @@ Articles
    :maxdepth: 1
    :hidden:
 
+   purpleair-api-spatial-grid-coverage-audit
+
    purpleair-api-epa-wildfire-calibration
    purpleair-api-geojson-pandas-export
 
@@ -34,6 +36,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Spatial Grid Aggregation & Coverage Auditing
+      :link: purpleair-api-spatial-grid-coverage-audit
+      :link-type: doc
+
+      Partition regional PurpleAir bounding boxes into uniform grid cells to audit sensor density, staleness, and trusted PM2.5 coverage with purpleair_api.
+
+      +++
+      📅 *December 13, 2026* • ⏱️ *7 min read* • `Purpleair_Api` `Geospatial` `Air-Quality` `Python`
 
    .. grid-item-card:: 📖 Building EPA & Wildfire Smoke Calibration Pipelines with purpleair_api
       :link: purpleair-api-epa-wildfire-calibration

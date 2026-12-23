@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Spatial Grid Aggregation & Coverage Auditing
+      :link: purpleair-api-spatial-grid-coverage-audit
+      :link-type: doc
+
+      Partition regional PurpleAir bounding boxes into uniform grid cells to audit sensor density, staleness, and trusted PM2.5 coverage with purpleair_api.
+
+      +++
+      📅 *December 13, 2026* • ⏱️ *7 min read* • `Purpleair_Api` `Geospatial` `Air-Quality` `Python`
+
    .. grid-item-card:: 📖 Automated Linting & Wheel Smoke Tests in CI/CD
       :link: shared-workflows-pr-linting-wheel-smoke-tests
       :link-type: doc
