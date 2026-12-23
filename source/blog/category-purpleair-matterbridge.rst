@@ -20,6 +20,7 @@ Articles
    :maxdepth: 1
    :hidden:
 
+   purpleair-matterbridge-hysteresis-automations
    purpleair-matterbridge-dynamic-sensor-discovery
 
    purpleair-matterbridge-raspberry-pi-optimization
@@ -36,6 +37,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Hysteresis-Driven Air Purifier & ERV Automations
+      :link: purpleair-matterbridge-hysteresis-automations
+      :link-type: doc
+
+      Design hysteresis-driven air purifier and ERV automations with purpleair-matterbridge using Matter Air Quality Sensor (0x002C) states.
+
+      +++
+      📅 *December 21, 2026* • ⏱️ *8 min read* • `purpleair-matterbridge` `Matterbridge` `Matter 1.5.1` `Hysteresis`
 
    .. grid-item-card:: 📖 Dynamic Sensor Discovery Without Re-Commissioning in purpleair-matterbridge
       :link: purpleair-matterbridge-dynamic-sensor-discovery
