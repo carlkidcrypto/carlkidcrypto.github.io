@@ -83,6 +83,15 @@ All Posts
       +++
       📅 *December 13, 2026* • ⏱️ *7 min read* • `Purpleair_Api` `Geospatial` `Air-Quality` `Python`
 
+   .. grid-item-card:: 📖 Automated Linting & Wheel Smoke Tests in CI/CD
+      :link: shared-workflows-pr-linting-wheel-smoke-tests
+      :link-type: doc
+
+      Centralize Python linting, C++ clang-format checks, and cross-platform wheel smoke tests in reusable GitHub Actions workflow_call templates pinned by commit SHA.
+
+      +++
+      📅 *December 12, 2026* • ⏱️ *7 min read* • `Shared-Workflows` `Github-Actions` `Ruff` `Clang-Format`
+
    .. grid-item-card:: 📖 Multi-Device SNMP Polling & SQLite WAL Retention
       :link: ezsnmp-data-logger-polling-schedules-sqlite-wal
       :link-type: doc
