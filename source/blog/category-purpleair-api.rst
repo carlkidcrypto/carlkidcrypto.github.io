@@ -20,6 +20,7 @@ Articles
    :maxdepth: 1
    :hidden:
 
+   purpleair-api-private-sensor-groups
    purpleair-api-spatial-grid-coverage-audit
 
    purpleair-api-epa-wildfire-calibration
@@ -36,6 +37,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Private Sensor Group Lifecycle with purpleair_api
+      :link: purpleair-api-private-sensor-groups
+      :link-type: doc
+
+      Automate PurpleAir private sensor group creation, member onboarding, and read-back verification with purpleair_api write/read clients.
+
+      +++
+      📅 *December 19, 2026* • ⏱️ *7 min read* • `purpleair_api` `Python` `IoT` `Air Quality`
 
    .. grid-item-card:: 📖 Spatial Grid Aggregation & Coverage Auditing
       :link: purpleair-api-spatial-grid-coverage-audit
