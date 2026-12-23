@@ -20,6 +20,7 @@ Articles
    :maxdepth: 1
    :hidden:
 
+   purpleair-data-logger-timescaledb-compression-retention
    purpleair-data-logger-daily-csv-parquet-archival
 
    purpleair-data-logger-postgres-listen-notify-alerts
@@ -36,6 +37,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 TimescaleDB Compression & Retention Tuning for PurpleAir
+      :link: purpleair-data-logger-timescaledb-compression-retention
+      :link-type: doc
+
+      Tune TimescaleDB chunk intervals, compression keys, and retention policies for purpleair_data_logger and Grafana dashboards.
+
+      +++
+      📅 *December 20, 2026* • ⏱️ *8 min read* • `purpleair_data_logger` `TimescaleDB` `PostgreSQL` `Compression`
 
    .. grid-item-card:: 📖 Daily CSV and Parquet Archival Exports from PurpleAir TimescaleDB
       :link: purpleair-data-logger-daily-csv-parquet-archival
