@@ -18,6 +18,9 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :hidden:
 
    shared-workflows-multi-registry-tag-releases
+   ezsnmp-dual-stack-arp-nd-auditing
+   ezsnmp-data-logger-prometheus-exporter
+   shared-workflows-pr-linting-wheel-smoke-tests
    ezsnmp-data-logger-polling-schedules-sqlite-wal
    ezsnmp-multivendor-ifmib-normalization
 
@@ -85,6 +88,33 @@ Articles
 
       +++
       📅 *December 18, 2026* • ⏱️ *8 min read* • `shared-workflows` `GitHub-Actions` `OIDC` `Release-Engineering`
+
+   .. grid-item-card:: 📖 Auditing Dual-Stack ARP and ND Tables with ezsnmp
+      :link: ezsnmp-dual-stack-arp-nd-auditing
+      :link-type: doc
+
+      Correlate IPv4 ARP and IPv6 Neighbor Discovery entries to MAC addresses and switch ports using ezsnmp, IP-MIB ipNetToPhysicalTable, and bytes.fromhex().
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `ezsnmp` `IP-MIB` `ARP` `IPv6`
+
+   .. grid-item-card:: 📖 Exposing Fleet SNMP Telemetry with a Prometheus Exporter
+      :link: ezsnmp-data-logger-prometheus-exporter
+      :link-type: doc
+
+      Expose fleet SNMP telemetry from ezsnmp_data_logger to Prometheus using scrape-safe metric caches, if_index labels, and bounded cardinality.
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `ezsnmp_data_logger` `ezsnmp` `Prometheus` `Observability`
+
+   .. grid-item-card:: 📖 Automated Linting & Wheel Smoke Tests in CI/CD
+      :link: shared-workflows-pr-linting-wheel-smoke-tests
+      :link-type: doc
+
+      Centralize Python linting, C++ clang-format checks, and cross-platform wheel smoke tests in reusable GitHub Actions workflow_call templates pinned by commit SHA.
+
+      +++
+      📅 *December 12, 2026* • ⏱️ *7 min read* • `Shared-Workflows` `Github-Actions` `Ruff` `Clang-Format`
 
    .. grid-item-card:: 📖 Multi-Device SNMP Polling & SQLite WAL Retention
       :link: ezsnmp-data-logger-polling-schedules-sqlite-wal

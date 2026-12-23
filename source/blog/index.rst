@@ -83,6 +83,60 @@ All Posts
       +++
       📅 *December 18, 2026* • ⏱️ *8 min read* • `shared-workflows` `GitHub-Actions` `OIDC` `Release-Engineering`
 
+   .. grid-item-card:: 📖 Auditing Dual-Stack ARP and ND Tables with ezsnmp
+      :link: ezsnmp-dual-stack-arp-nd-auditing
+      :link-type: doc
+
+      Correlate IPv4 ARP and IPv6 Neighbor Discovery entries to MAC addresses and switch ports using ezsnmp, IP-MIB ipNetToPhysicalTable, and bytes.fromhex().
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `ezsnmp` `IP-MIB` `ARP` `IPv6`
+
+   .. grid-item-card:: 📖 Exposing Fleet SNMP Telemetry with a Prometheus Exporter
+      :link: ezsnmp-data-logger-prometheus-exporter
+      :link-type: doc
+
+      Expose fleet SNMP telemetry from ezsnmp_data_logger to Prometheus using scrape-safe metric caches, if_index labels, and bounded cardinality.
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `ezsnmp_data_logger` `ezsnmp` `Prometheus` `Observability`
+
+   .. grid-item-card:: 📖 Dynamic Sensor Discovery Without Re-Commissioning in purpleair-matterbridge
+      :link: purpleair-matterbridge-dynamic-sensor-discovery
+      :link-type: doc
+
+      Add or retire PurpleAir sensors at runtime in purpleair-matterbridge while keeping Matter fabric NOCs and endpoint IDs intact.
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `purpleair-matterbridge` `Matterbridge` `Matter` `TypeScript`
+
+   .. grid-item-card:: 📖 Daily CSV and Parquet Archival Exports from PurpleAir TimescaleDB
+      :link: purpleair-data-logger-daily-csv-parquet-archival
+      :link-type: doc
+
+      Build automated daily CSV.gz and Parquet archival exports from purpleair_data_logger TimescaleDB hypertables using pg8000, PyArrow, and atomic staging.
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `purpleair_data_logger` `TimescaleDB` `Parquet` `pg8000`
+
+   .. grid-item-card:: 📖 Spatial Grid Aggregation & Coverage Auditing
+      :link: purpleair-api-spatial-grid-coverage-audit
+      :link-type: doc
+
+      Partition regional PurpleAir bounding boxes into uniform grid cells to audit sensor density, staleness, and trusted PM2.5 coverage with purpleair_api.
+
+      +++
+      📅 *December 13, 2026* • ⏱️ *7 min read* • `Purpleair_Api` `Geospatial` `Air-Quality` `Python`
+
+   .. grid-item-card:: 📖 Automated Linting & Wheel Smoke Tests in CI/CD
+      :link: shared-workflows-pr-linting-wheel-smoke-tests
+      :link-type: doc
+
+      Centralize Python linting, C++ clang-format checks, and cross-platform wheel smoke tests in reusable GitHub Actions workflow_call templates pinned by commit SHA.
+
+      +++
+      📅 *December 12, 2026* • ⏱️ *7 min read* • `Shared-Workflows` `Github-Actions` `Ruff` `Clang-Format`
+
    .. grid-item-card:: 📖 Multi-Device SNMP Polling & SQLite WAL Retention
       :link: ezsnmp-data-logger-polling-schedules-sqlite-wal
       :link-type: doc
