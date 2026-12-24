@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Hysteresis-Driven Air Purifier & ERV Automations
+      :link: purpleair-matterbridge-hysteresis-automations
+      :link-type: doc
+
+      Design hysteresis-driven air purifier and ERV automations with purpleair-matterbridge using Matter Air Quality Sensor (0x002C) states.
+
+      +++
+      📅 *December 21, 2026* • ⏱️ *8 min read* • `purpleair-matterbridge` `Matterbridge` `Matter 1.5.1` `Hysteresis`
+
    .. grid-item-card:: 📖 TimescaleDB Compression & Retention Tuning for PurpleAir
       :link: purpleair-data-logger-timescaledb-compression-retention
       :link-type: doc
