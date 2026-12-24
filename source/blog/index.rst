@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Daily CSV and Parquet Archival Exports from PurpleAir TimescaleDB
+      :link: purpleair-data-logger-daily-csv-parquet-archival
+      :link-type: doc
+
+      Build automated daily CSV.gz and Parquet archival exports from purpleair_data_logger TimescaleDB hypertables using pg8000, PyArrow, and atomic staging.
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `purpleair_data_logger` `TimescaleDB` `Parquet` `pg8000`
+
    .. grid-item-card:: 📖 Spatial Grid Aggregation & Coverage Auditing
       :link: purpleair-api-spatial-grid-coverage-audit
       :link-type: doc
