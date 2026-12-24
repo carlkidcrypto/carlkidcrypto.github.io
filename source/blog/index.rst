@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 TimescaleDB Compression & Retention Tuning for PurpleAir
+      :link: purpleair-data-logger-timescaledb-compression-retention
+      :link-type: doc
+
+      Tune TimescaleDB chunk intervals, compression keys, and retention policies for purpleair_data_logger and Grafana dashboards.
+
+      +++
+      📅 *December 20, 2026* • ⏱️ *8 min read* • `purpleair_data_logger` `TimescaleDB` `PostgreSQL` `Compression`
+
    .. grid-item-card:: 📖 Private Sensor Group Lifecycle with purpleair_api
       :link: purpleair-api-private-sensor-groups
       :link-type: doc
