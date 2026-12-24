@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Coordinating Multi-Registry Releases from One Tag
+      :link: shared-workflows-multi-registry-tag-releases
+      :link-type: doc
+
+      Orchestrate PyPI, npm, NuGet, and Homebrew releases from a single Git tag using reusable GitHub Actions workflows, least-privilege OIDC environments, and git-chglog release notes.
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `shared-workflows` `GitHub-Actions` `OIDC` `Release-Engineering`
+
    .. grid-item-card:: 📖 Auditing Dual-Stack ARP and ND Tables with ezsnmp
       :link: ezsnmp-dual-stack-arp-nd-auditing
       :link-type: doc
