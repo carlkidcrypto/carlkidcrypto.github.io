@@ -20,6 +20,7 @@ Articles
    :maxdepth: 1
    :hidden:
 
+   purpleair-api-local-lan-cloud-failover
    purpleair-api-private-sensor-groups
    purpleair-api-spatial-grid-coverage-audit
 
@@ -37,6 +38,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 purpleair_api: Local LAN Polling vs. Cloud API Failover
+      :link: purpleair-api-local-lan-cloud-failover
+      :link-type: doc
+
+      Design resilient dual-path PurpleAir telemetry collectors with Cloud Read API and local LAN /json failover, schema normalization, and monotonic cooldown timers.
+
+      +++
+      📅 *December 25, 2026* • ⏱️ *8 min read* • `purpleair_api` `Python` `IoT` `Failover`
 
    .. grid-item-card:: 📖 Private Sensor Group Lifecycle with purpleair_api
       :link: purpleair-api-private-sensor-groups
