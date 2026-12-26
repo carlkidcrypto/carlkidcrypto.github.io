@@ -20,6 +20,7 @@ Articles
    :maxdepth: 1
    :hidden:
 
+   purpleair-data-logger-fleet-batch-upserts-pg8000
    purpleair-data-logger-timescaledb-compression-retention
    purpleair-data-logger-daily-csv-parquet-archival
 
@@ -37,6 +38,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 purpleair_data_logger: High-Scale Fleet Batch Upserts with pg8000
+      :link: purpleair-data-logger-fleet-batch-upserts-pg8000
+      :link-type: doc
+
+      Scale PurpleAir telemetry ingestion to 100+ sensors in PostgreSQL and TimescaleDB with pg8000 using bounded batch upserts, connection reuse, and exact RETURNING 1 counts.
+
+      +++
+      📅 *December 26, 2026* • ⏱️ *8 min read* • `purpleair_data_logger` `pg8000` `TimescaleDB` `PostgreSQL`
 
    .. grid-item-card:: 📖 TimescaleDB Compression & Retention Tuning for PurpleAir
       :link: purpleair-data-logger-timescaledb-compression-retention
