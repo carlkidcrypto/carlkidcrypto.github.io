@@ -74,6 +74,69 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 Multi-Sink Routing in ezsnmp_data_logger
+      :link: ezsnmp-data-logger-multi-sink-routing
+      :link-type: doc
+
+      Build a bounded multi-sink router in ezsnmp_data_logger that fans out SNMP batches to TimescaleDB, JSONL, and CSV with backpressure.
+
+      +++
+      📅 *December 23, 2026* • ⏱️ *8 min read* • `ezsnmp_data_logger` `ezsnmp` `TimescaleDB` `pg8000`
+
+   .. grid-item-card:: 📖 IP SLA & Synthetic Latency Probe Telemetry with ezsnmp
+      :link: ezsnmp-ip-sla-synthetic-latency-telemetry
+      :link-type: doc
+
+      Poll Cisco IP SLA RTT, jitter, and packet-loss telemetry from CISCO-RTTMON-MIB with ezsnmp using ProcessPoolExecutor and SNMPv3.
+
+      +++
+      📅 *December 22, 2026* • ⏱️ *8 min read* • `ezsnmp` `IP SLA` `CISCO-RTTMON-MIB` `WAN`
+
+   .. grid-item-card:: 📖 Hysteresis-Driven Air Purifier & ERV Automations
+      :link: purpleair-matterbridge-hysteresis-automations
+      :link-type: doc
+
+      Design hysteresis-driven air purifier and ERV automations with purpleair-matterbridge using Matter Air Quality Sensor (0x002C) states.
+
+      +++
+      📅 *December 21, 2026* • ⏱️ *8 min read* • `purpleair-matterbridge` `Matterbridge` `Matter 1.5.1` `Hysteresis`
+
+   .. grid-item-card:: 📖 TimescaleDB Compression & Retention Tuning for PurpleAir
+      :link: purpleair-data-logger-timescaledb-compression-retention
+      :link-type: doc
+
+      Tune TimescaleDB chunk intervals, compression keys, and retention policies for purpleair_data_logger and Grafana dashboards.
+
+      +++
+      📅 *December 20, 2026* • ⏱️ *8 min read* • `purpleair_data_logger` `TimescaleDB` `PostgreSQL` `Compression`
+
+   .. grid-item-card:: 📖 Private Sensor Group Lifecycle with purpleair_api
+      :link: purpleair-api-private-sensor-groups
+      :link-type: doc
+
+      Automate PurpleAir private sensor group creation, member onboarding, and read-back verification with purpleair_api write/read clients.
+
+      +++
+      📅 *December 19, 2026* • ⏱️ *7 min read* • `purpleair_api` `Python` `IoT` `Air Quality`
+
+   .. grid-item-card:: 📖 Coordinating Multi-Registry Releases from One Tag
+      :link: shared-workflows-multi-registry-tag-releases
+      :link-type: doc
+
+      Orchestrate PyPI, npm, NuGet, and Homebrew releases from a single Git tag using reusable GitHub Actions workflows, least-privilege OIDC environments, and git-chglog release notes.
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `shared-workflows` `GitHub-Actions` `OIDC` `Release-Engineering`
+
+   .. grid-item-card:: 📖 Auditing Dual-Stack ARP and ND Tables with ezsnmp
+      :link: ezsnmp-dual-stack-arp-nd-auditing
+      :link-type: doc
+
+      Correlate IPv4 ARP and IPv6 Neighbor Discovery entries to MAC addresses and switch ports using ezsnmp, IP-MIB ipNetToPhysicalTable, and bytes.fromhex().
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `ezsnmp` `IP-MIB` `ARP` `IPv6`
+
    .. grid-item-card:: 📖 Exposing Fleet SNMP Telemetry with a Prometheus Exporter
       :link: ezsnmp-data-logger-prometheus-exporter
       :link-type: doc
