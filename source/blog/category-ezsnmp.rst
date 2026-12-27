@@ -17,6 +17,7 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   ezsnmp-dual-stack-arp-nd-auditing
    ezsnmp-data-logger-prometheus-exporter
    shared-workflows-pr-linting-wheel-smoke-tests
    ezsnmp-data-logger-polling-schedules-sqlite-wal
@@ -77,6 +78,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Auditing Dual-Stack ARP and ND Tables with ezsnmp
+      :link: ezsnmp-dual-stack-arp-nd-auditing
+      :link-type: doc
+
+      Correlate IPv4 ARP and IPv6 Neighbor Discovery entries to MAC addresses and switch ports using ezsnmp, IP-MIB ipNetToPhysicalTable, and bytes.fromhex().
+
+      +++
+      📅 *December 18, 2026* • ⏱️ *8 min read* • `ezsnmp` `IP-MIB` `ARP` `IPv6`
 
    .. grid-item-card:: 📖 Exposing Fleet SNMP Telemetry with a Prometheus Exporter
       :link: ezsnmp-data-logger-prometheus-exporter
