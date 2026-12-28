@@ -79,3 +79,10 @@ Create a new ``.rst`` or ``.md`` file under ``source/blog/`` (e.g. ``source/blog
    First paragraph of the post...
 
 Add the post filename (without extension) to the ``toctree`` and card grid in ``source/blog/index.rst``.
+
+Star History
+------------
+
+.. image:: https://api.star-history.com/chart?repos=carlkidcrypto/carlkidcrypto.github.io&type=date&legend=bottom-right
+   :alt: Star History Chart
+   :target: https://www.star-history.com/?repos=carlkidcrypto%2Fcarlkidcrypto.github.io&type=date&legend=bottom-right
