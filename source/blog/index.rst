@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 purpleair_api: Local LAN Polling vs. Cloud API Failover
+      :link: purpleair-api-local-lan-cloud-failover
+      :link-type: doc
+
+      Design resilient dual-path PurpleAir telemetry collectors with Cloud Read API and local LAN /json failover, schema normalization, and monotonic cooldown timers.
+
+      +++
+      📅 *December 25, 2026* • ⏱️ *8 min read* • `purpleair_api` `Python` `IoT` `Failover`
+
    .. grid-item-card:: 📖 Agentic Docs & PR Preflight Checks with shared-workflows
       :link: shared-workflows-agentic-docs-pr-preflight
       :link-type: doc
