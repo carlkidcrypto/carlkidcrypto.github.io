@@ -17,6 +17,7 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   shared-workflows-agentic-docs-pr-preflight
    ezsnmp-data-logger-multi-sink-routing
    ezsnmp-ip-sla-synthetic-latency-telemetry
    shared-workflows-multi-registry-tag-releases
@@ -81,6 +82,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 Agentic Docs & PR Preflight Checks with shared-workflows
+      :link: shared-workflows-agentic-docs-pr-preflight
+      :link-type: doc
+
+      Standardize agentic documentation maintenance and PR preflight checklists across multiple repositories with composable Markdown fragments and SHA-pinned workflows.
+
+      +++
+      📅 *December 24, 2026* • ⏱️ *8 min read* • `shared-workflows` `gh-aw` `GitHub Actions` `PR Preflight`
 
    .. grid-item-card:: 📖 Multi-Sink Routing in ezsnmp_data_logger
       :link: ezsnmp-data-logger-multi-sink-routing
