@@ -1,15 +1,15 @@
 .. meta::
-   :description: Share one C++17 SNMP telemetry engine across Python, Node.js N-API, C# .NET, and Go using SWIG interface contracts, ABI-stable value types, and clean per-language packaging patterns.
+   :description: Share one C++17 SNMP telemetry engine across Python, Node.js N-API, C# .NET, and Go using SWIG interface contracts, SWIG-friendly value types, and clean per-language packaging patterns.
    :keywords: ezsnmp_data_logger, C++17, SWIG, Python, Node.js, N-API, C#, .NET, Go, Packaging, Python, ezsnmp, Networking, DevOps
    :author: Carlos Santos (@carlkidcrypto)
    :property=og:title: ezsnmp_data_logger: Cross-Language SWIG Packaging
-   :property=og:description: Share one C++17 SNMP telemetry engine across Python, Node.js N-API, C# .NET, and Go using SWIG interface contracts, ABI-stable value types, and clean per-language packaging patterns.
+   :property=og:description: Share one C++17 SNMP telemetry engine across Python, Node.js N-API, C# .NET, and Go using SWIG interface contracts, SWIG-friendly value types, and clean per-language packaging patterns.
    :property=og:type: article
    :property=og:url: https://carlkidcrypto.github.io/blog/ezsnmp-data-logger-cross-language-swig-packaging.html
    :property=og:image: https://carlkidcrypto.github.io/_static/logo.png
    :name=twitter:card: summary
    :name=twitter:title: ezsnmp_data_logger: Cross-Language SWIG Packaging
-   :name=twitter:description: Share one C++17 SNMP telemetry engine across Python, Node.js N-API, C# .NET, and Go using SWIG interface contracts, ABI-stable value types, and clean per-language packaging patterns.
+   :name=twitter:description: Share one C++17 SNMP telemetry engine across Python, Node.js N-API, C# .NET, and Go using SWIG interface contracts, SWIG-friendly value types, and clean per-language packaging patterns.
    :name=twitter:image: https://carlkidcrypto.github.io/_static/logo.png
 
 ============================================================
@@ -53,12 +53,18 @@ presenting native types to callers:
 * **Thin language shims**: Each host language handles only its own
   packaging, async scheduling, and downstream sink integration.
 
-Step 1: Design an ABI-Friendly C++17 Contract
+Step 1: Design a SWIG-Friendly C++17 Contract
 ---------------------------------------------
 
 The biggest mistake in SWIG projects is exposing complex STL templates
 or raw owning pointers across the boundary. Keep the public header
-small, value-oriented, and free of runtime-specific types.
+small, value-oriented, and free of runtime-specific types. Note that
+``std::string``, ``std::vector``, and C++ classes form a **SWIG-friendly
+source-level contract** when compiled with a matched compiler and C++
+standard library toolchain—they are *not* binary ABI-stable across
+different ``libstdc++``/MSVC versions or compiler flags. If you need a
+true binary-stable boundary across independently compiled binaries,
+expose a pure C ABI with opaque handles instead.
 
 .. code-block:: cpp
 
@@ -121,9 +127,17 @@ language-specific quirks behind SWIG preprocessor macros.
    %include <stdint.i>
    %include <std_string.i>
    %include <std_vector.i>
+   %include <exception.i>
 
-   %template(StringList) std::vector<std::string>;
-   %template(SampleList) std::vector<telemetry::SampleRecord>;
+   // Translate C++ exceptions across every target runtime boundary
+   // (Python, Node.js N-API, C# P/Invoke, and Go cgo).
+   %exception {
+       try {
+           $action
+       } catch (const std::exception& e) {
+           SWIG_exception(SWIG_RuntimeError, e.what());
+       }
+   }
 
    #if defined(SWIGPYTHON)
    // Release the GIL while poll_batch waits on C socket I/O.
@@ -131,22 +145,23 @@ language-specific quirks behind SWIG preprocessor macros.
    #elif defined(SWIGCSHARP)
    // Keep generated C# classes sealed to prevent accidental slicing.
    %typemap(csclassmodifiers) telemetry::TelemetryEngine "public sealed class"
-   #elif defined(SWIGGO)
-   // Avoid C++ exceptions escaping across the cgo boundary.
-   %exception {
-       try { $action }
-       catch (const std::exception& e) {
-           SWIG_exception(SWIG_RuntimeError, e.what());
-       }
-   }
    #endif
 
+   // Declare SampleRecord and TelemetryEngine to SWIG before instantiating
+   // templates that reference them.
    %include "telemetry_engine.hpp"
 
-Notice one subtle concurrency rule: never let exceptions unwind out of
-C++ into Go cgo or C# P/Invoke frames. Catch ``std::exception`` at the
-SWIG boundary and translate it into each host runtime's native error
-convention.
+   %template(StringList) std::vector<std::string>;
+   %template(SampleList) std::vector<telemetry::SampleRecord>;
+
+Notice two subtle rules in that interface file: first, SWIG processes
+declarations in order, so ``%include "telemetry_engine.hpp"`` must
+appear *above* ``%template(SampleList)`` (while ``%exception`` and
+typemaps appear above the ``%include`` so they attach to
+``TelemetryEngine``). Second, never let C++ exceptions unwind across
+Python, Node.js N-API, Go cgo, or C# P/Invoke frames—define
+``%exception`` globally across all targets so ``std::exception`` is
+translated into each host runtime's native error convention.
 
 Step 3: Compare Packaging Across Four Ecosystems
 ------------------------------------------------
@@ -217,11 +232,15 @@ version and verify generated interfaces in one deterministic script:
 Practical Guardrails for Multi-Language Builds
 ----------------------------------------------
 
-1. **Avoid duplicate Net-SNMP runtime linking**:
+1. **Avoid duplicate Net-SNMP runtimes in one process**:
 
-   - Bundle or statically link Net-SNMP consistently per artifact so
-     two native packages in the same process do not collide on global
-     C library state.
+   - Net-SNMP maintains process-global C state (MIB tables, session
+     counters, and initialization flags), so statically linking separate
+     copies of Net-SNMP into multiple native bindings loaded in the same
+     process can still cause conflicting or divergent initialization.
+     Link against **one shared Net-SNMP runtime per process** when
+     combining bindings, or use **process isolation** when independent
+     native artifacts must run side by side.
 
 2. **Treat SWIG-generated files as build outputs**:
 

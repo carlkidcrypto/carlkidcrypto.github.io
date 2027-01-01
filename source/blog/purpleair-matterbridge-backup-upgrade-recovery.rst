@@ -1,15 +1,15 @@
 .. meta::
-   :description: Back up, upgrade, and migrate purpleair-matterbridge Docker deployments safely by preserving /data fabric state, keeping stable uniqueId mappings, and verifying host networking without re-pairing.
+   :description: Back up, upgrade, and migrate purpleair-matterbridge Docker deployments safely by preserving /data fabric state, keeping stable sensor-index endpoint mappings, and verifying host networking without re-pairing.
    :keywords: purpleair-matterbridge, Matterbridge, Matter 1.5.1, Docker, Backups, Upgrades, Smart Home, Python, ezsnmp, Networking, DevOps
    :author: Carlos Santos (@carlkidcrypto)
    :property=og:title: purpleair-matterbridge: Backups, Upgrades & Zero-Re-Pairing Guide
-   :property=og:description: Back up, upgrade, and migrate purpleair-matterbridge Docker deployments safely by preserving /data fabric state, keeping stable uniqueId mappings, and verifying host networking without re-pairing.
+   :property=og:description: Back up, upgrade, and migrate purpleair-matterbridge Docker deployments safely by preserving /data fabric state, keeping stable sensor-index endpoint mappings, and verifying host networking without re-pairing.
    :property=og:type: article
    :property=og:url: https://carlkidcrypto.github.io/blog/purpleair-matterbridge-backup-upgrade-recovery.html
    :property=og:image: https://carlkidcrypto.github.io/_static/logo.png
    :name=twitter:card: summary
    :name=twitter:title: purpleair-matterbridge: Backups, Upgrades & Zero-Re-Pairing Guide
-   :name=twitter:description: Back up, upgrade, and migrate purpleair-matterbridge Docker deployments safely by preserving /data fabric state, keeping stable uniqueId mappings, and verifying host networking without re-pairing.
+   :name=twitter:description: Back up, upgrade, and migrate purpleair-matterbridge Docker deployments safely by preserving /data fabric state, keeping stable sensor-index endpoint mappings, and verifying host networking without re-pairing.
    :name=twitter:image: https://carlkidcrypto.github.io/_static/logo.png
 
 =================================================================
@@ -25,10 +25,10 @@ purpleair-matterbridge: Backups, Upgrades & Zero-Re-Pairing Guide
 
 Upgrading a stateless container is easy: pull a new image and recreate
 it. Upgrading a Matter bridge is less forgiving. If you lose its
-persistent ``/data`` directory—or accidentally change how sensor names
-map to endpoint identifiers—Apple Home, Google Home, and Home Assistant
-treat your air quality sensors as brand-new devices, breaking room
-assignments, dashboards, and ventilation automations.
+persistent ``/data`` directory—or accidentally change a sensor's
+``sensorIndex`` / endpoint identifier—Apple Home, Google Home, and Home
+Assistant treat your air quality sensors as brand-new devices, breaking
+room assignments, dashboards, and ventilation automations.
 
 In this guide, we'll walk through a repeatable backup, upgrade, and
 host-migration workflow for `purpleair-matterbridge
@@ -52,26 +52,32 @@ fabric:
   configured sensors and their Matter endpoint numbers.
 
 Notice a crucial detail about ``purpleair-matterbridge`` endpoint
-identity: ``deviceName`` is hashed into ``uniqueId``. If you rename a
-sensor's ``deviceName`` during an upgrade—even if the underlying
-hardware MAC or sensor index is unchanged—the hashed ``uniqueId``
-changes, and Matter controllers can register a duplicate endpoint or
-drop automations tied to the old one.
+identity: ``createPurpleAirEndpoint()`` derives each endpoint's stable
+``id`` and ``serialNumber`` from ``purpleair-<sensorIndex>``, while
+``deviceName`` is used as the normalized display name. Renaming a
+sensor's display label (``deviceName``) is harmless and does not change
+the underlying endpoint key. What *does* break Matter controller
+associations is changing a sensor's ``sensorIndex`` / endpoint ID—or
+losing the persisted ``/data`` directory where Matterbridge stores its
+fabric credentials and endpoint mappings.
 
 Step 1: Pin Your Compose Layout for Safe Upgrades
 -------------------------------------------------
 
 Start with a deterministic Docker Compose file that uses
 ``network_mode: host`` (required for mDNS UDP 5353 discovery and IPv6
-link-local traffic) and mounts a named or bind-mounted host directory
-at ``/data``. Pin an explicit release tag rather than floating
-``latest`` so rollbacks stay predictable.
+link-local traffic) and mounts the three persistent paths used by
+``purpleair-matterbridge``: ``/data`` for Matterbridge fabric state,
+``/data/logger`` for optional logger state, and
+``/config/purpleair-settings.json`` for your sensor configuration. Pin
+an explicit release tag on ``carlkidcrypto/purpleair-matterbridge-images``
+rather than floating ``latest`` so rollbacks stay predictable.
 
 .. code-block:: yaml
 
    services:
      purpleair-matterbridge:
-       image: ghcr.io/carlkidcrypto/purpleair-matterbridge:1.0.0
+       image: carlkidcrypto/purpleair-matterbridge-images:v2026.12.21
        container_name: purpleair-matterbridge
        network_mode: host
        restart: unless-stopped
@@ -79,19 +85,25 @@ at ``/data``. Pin an explicit release tag rather than floating
          - TZ=America/Los_Angeles
        volumes:
          - ./matterbridge-data:/data
+         - ./logger-data:/data/logger
+         - ./purpleair-settings.json:/config/purpleair-settings.json:ro
 
 Note: Adjust the image tag to match the actual release tag published
 for your deployment. Before changing a tag, always take a quiescent
-snapshot of ``./matterbridge-data`` so you can roll back cleanly if a
-new release alters storage formats.
+snapshot of ``./matterbridge-data``, ``./logger-data`` (if used), and
+``./purpleair-settings.json`` so you can roll back cleanly if a new
+release alters storage formats.
 
 Step 2: Create a Verified Backup Before Upgrading
 -------------------------------------------------
 
-Stop the container briefly before archiving ``./matterbridge-data`` so
-no JSON or SQLite-style state files are captured mid-write. Compute a
-SHA-256 checksum alongside the archive so you can verify integrity
-before restoring onto a replacement host.
+Stop the container briefly before archiving ``./matterbridge-data``,
+``./logger-data``, and ``./purpleair-settings.json`` so no JSON or
+SQLite-style state files are captured mid-write. Install an ``EXIT``
+trap right after stopping the container so any failure in ``tar`` or
+``sha256sum`` still restarts the bridge, and write the SHA-256 checksum
+using only the archive basename so ``sha256sum -c`` succeeds from any
+destination directory.
 
 The script below is an illustrative operator helper you can keep next
 to your ``docker-compose.yml``:
@@ -104,18 +116,33 @@ to your ``docker-compose.yml``:
    COMPOSE_DIR="${1:-.}"
    BACKUP_DIR="${2:-./backups}"
    STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
-   ARCHIVE="${BACKUP_DIR}/matterbridge-data-${STAMP}.tar.gz"
+   ARCHIVE_NAME="matterbridge-backup-${STAMP}.tar.gz"
+   ARCHIVE="${BACKUP_DIR}/${ARCHIVE_NAME}"
 
    mkdir -p "${BACKUP_DIR}"
 
+   restart_bridge() {
+     docker compose -f "${COMPOSE_DIR}/docker-compose.yml" start \
+       purpleair-matterbridge
+   }
+
    docker compose -f "${COMPOSE_DIR}/docker-compose.yml" stop \
      purpleair-matterbridge
+   trap restart_bridge EXIT
 
-   tar -czf "${ARCHIVE}" -C "${COMPOSE_DIR}" matterbridge-data
-   sha256sum "${ARCHIVE}" > "${ARCHIVE}.sha256"
+   BACKUP_ITEMS=(matterbridge-data purpleair-settings.json)
+   if [[ -d "${COMPOSE_DIR}/logger-data" ]]; then
+     BACKUP_ITEMS+=(logger-data)
+   fi
 
-   docker compose -f "${COMPOSE_DIR}/docker-compose.yml" start \
-     purpleair-matterbridge
+   tar -czf "${ARCHIVE}" -C "${COMPOSE_DIR}" "${BACKUP_ITEMS[@]}"
+   (
+     cd "${BACKUP_DIR}"
+     sha256sum "${ARCHIVE_NAME}" > "${ARCHIVE_NAME}.sha256"
+   )
+
+   restart_bridge
+   trap - EXIT
 
    echo "Saved verified backup: ${ARCHIVE}"
 
@@ -128,17 +155,18 @@ and avoids corrupting commissioning state.
 Step 3: Pre-Flight Config Guard in TypeScript
 ---------------------------------------------
 
-During upgrades or migrations, the most common accidental breakage is
-renaming a ``deviceName`` or passing unnormalized MAC-shaped strings
-into an allowlist. The small TypeScript helper below illustrates a
-pure pre-flight diff check you can run in CI or before starting a new
-container to catch identity-breaking edits early.
+During upgrades or migrations, the most common accidental breakages are
+changing a sensor's ``sensorIndex`` (which changes its
+``purpleair-<sensorIndex>`` endpoint ID) or passing unnormalized
+MAC-shaped strings into an allowlist. The small TypeScript helper below
+illustrates a pure pre-flight diff check you can run in CI or before
+starting a new container to catch endpoint-ID churn early while allowing
+harmless display-name edits.
 
 .. code-block:: typescript
 
-   import { createHash } from "node:crypto";
-
    export interface SensorEntry {
+     sensorIndex: number;
      deviceName: string;
      mac?: string;
    }
@@ -147,11 +175,8 @@ container to catch identity-breaking edits early.
      return raw.trim().toLowerCase().replace(/[^0-9a-f]/g, "");
    }
 
-   export function illustrativeUniqueId(deviceName: string): string {
-     return createHash("sha256")
-       .update(deviceName.trim())
-       .digest("hex")
-       .slice(0, 16);
+   export function endpointIdForSensor(sensorIndex: number): string {
+     return `purpleair-${sensorIndex}`;
    }
 
    export function diffEndpointIdentities(
@@ -159,10 +184,10 @@ container to catch identity-breaking edits early.
      next: SensorEntry[],
    ): { added: string[]; removed: string[] } {
      const prevIds = new Set(
-       previous.map((s) => illustrativeUniqueId(s.deviceName)),
+       previous.map((s) => endpointIdForSensor(s.sensorIndex)),
      );
      const nextIds = new Set(
-       next.map((s) => illustrativeUniqueId(s.deviceName)),
+       next.map((s) => endpointIdForSensor(s.sensorIndex)),
      );
 
      const added = [...nextIds].filter((id) => !prevIds.has(id));
@@ -170,30 +195,31 @@ container to catch identity-breaking edits early.
      return { added, removed };
    }
 
-   // Example smoke check
+   // Example smoke check: display-name rename keeps the same endpoint ID,
+   // while changing sensorIndex flags an added/removed endpoint.
    const before: SensorEntry[] = [
-     { deviceName: "Living Room PA", mac: "AA:BB:CC:DD:EE:01" },
+     { sensorIndex: 123456, deviceName: "Living Room PA", mac: "AA:BB:CC:DD:EE:01" },
    ];
-   const after: SensorEntry[] = [
-     { deviceName: "Living Room PurpleAir", mac: "aa-bb-cc-dd-ee-01" },
+   const renamedOnly: SensorEntry[] = [
+     { sensorIndex: 123456, deviceName: "Living Room PurpleAir", mac: "aa-bb-cc-dd-ee-01" },
+   ];
+   const indexChanged: SensorEntry[] = [
+     { sensorIndex: 654321, deviceName: "Living Room PurpleAir", mac: "aa-bb-cc-dd-ee-01" },
    ];
 
    console.log(
      "Normalized MACs equal:",
      normalizeMac(before[0].mac ?? "") ===
-       normalizeMac(after[0].mac ?? ""),
+       normalizeMac(renamedOnly[0].mac ?? ""),
    );
-   console.log("Identity diff:", diffEndpointIdentities(before, after));
+   console.log("Display rename diff:", diffEndpointIdentities(before, renamedOnly));
+   console.log("Sensor index change diff:", diffEndpointIdentities(before, indexChanged));
 
-Note: ``illustrativeUniqueId`` demonstrates the principle that hashing
-``deviceName`` makes renames breaking changes; check the exact hashing
-implementation in ``carlkidcrypto/purpleair-matterbridge`` if you need
-byte-for-byte ID matching.
-
-Running that diff on the sample input flags both an added and a
-removed endpoint ID—warning you *before* you deploy that renaming
-``Living Room PA`` to ``Living Room PurpleAir`` will churn your
-controller endpoint IDs.
+Running that diff confirms that renaming ``Living Room PA`` to
+``Living Room PurpleAir`` produces an empty diff (no Matter endpoint
+churn), whereas changing ``sensorIndex`` from ``123456`` to ``654321``
+flags both an added and a removed endpoint ID—warning you *before* you
+deploy that controllers will treat it as a different device.
 
 Step 4: Zero-Re-Pairing Host Migration
 --------------------------------------
@@ -210,10 +236,16 @@ re-commissioning:
      (``docker compose down``) before starting the new host—never run
      two instances holding the same Matter fabric credentials at once.
 
-2. **Restore ``/data`` with matching ownership**:
+2. **Restore state and config with matching ownership**:
 
-   - Extract ``matterbridge-data`` into the exact bind-mount path
-     configured in ``docker-compose.yml``.
+   - Because the archive contains top-level ``matterbridge-data/``,
+     ``purpleair-settings.json``, and (when present) ``logger-data/``
+     entries, extract it into the **parent compose directory**
+     (for example, ``tar -xzpf matterbridge-backup-*.tar.gz -C "${COMPOSE_DIR}"``)
+     rather than into ``matterbridge-data/`` itself (otherwise you end up
+     with nested ``matterbridge-data/matterbridge-data/`` and an empty
+     state volume). If you restore a single-directory archive directly
+     into the mount target, pass ``--strip-components=1``.
    - Preserve file permissions with ``tar -xzpf`` so the container
      process can read and update fabric state files.
 
@@ -234,9 +266,9 @@ re-commissioning:
 Upgrade & Recovery Checklist
 ----------------------------
 
-* Store encrypted off-host copies of ``matterbridge-data-*.tar.gz``
+* Store encrypted off-host copies of ``matterbridge-backup-*.tar.gz``
   (NOC private keys live inside ``/data``).
-* Test one clean upgrade on a pinned tag before changing sensor names
+* Test one clean upgrade on a pinned tag before changing sensor indexes
   or allowlists in the same maintenance window.
 * Always normalize MAC-shaped feed names before checking allowlists.
 * If a rollback is needed, stop the container, restore the pre-upgrade
