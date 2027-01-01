@@ -71,14 +71,14 @@ expose a pure C ABI with opaque handles instead.
    // illustrative: include/telemetry_engine.hpp
    #pragma once
 
-   #include <cstdint>
+   #include <stdint.h>
    #include <string>
    #include <vector>
 
    namespace telemetry {
 
    struct SampleRecord {
-       std::int64_t timestamp_unix_ms;
+       int64_t timestamp_unix_ms;
        std::string host;
        std::string oid;
        std::string value;
@@ -108,7 +108,7 @@ Notice why ``SampleRecord`` uses plain strings and booleans rather than
 ``std::vector``, and standard integer types across Python, C#, Go, and
 JavaScript without custom per-language vocabulary typemaps. One caveat
 for JavaScript/Node-API: SWIG's default 64-bit integer typemap converts
-``std::int64_t`` through JavaScript ``Number`` (53-bit safe integer
+``int64_t`` through JavaScript ``Number`` (53-bit safe integer
 precision, ``<= 9.0e15``). Unix millisecond timestamps (``~1.7e12``)
 fit safely within 53 bits, but if you need full 64-bit integer precision
 (e.g., SNMP ``Counter64`` values), pass them as strings or map them to
