@@ -17,6 +17,8 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   ezsnmp-data-logger-cross-language-swig-packaging
+
    ezsnmp-valgrind-asan-leak-testing
 
    shared-workflows-agentic-docs-pr-preflight
@@ -84,6 +86,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 ezsnmp_data_logger: Cross-Language SWIG Packaging
+      :link: ezsnmp-data-logger-cross-language-swig-packaging
+      :link-type: doc
+
+      Share one C++17 SNMP telemetry engine across Python, Node.js N-API, C# .NET, and Go using SWIG interface contracts, SWIG-friendly value types, and clean per-language packaging patterns.
+
+      +++
+      📅 *December 29, 2026* • ⏱️ *8 min read* • `ezsnmp_data_logger` `C++17` `SWIG` `Python`
 
    .. grid-item-card:: 📖 ezsnmp: Valgrind & ASan Leak Testing for C++17 Python Extensions
       :link: ezsnmp-valgrind-asan-leak-testing
