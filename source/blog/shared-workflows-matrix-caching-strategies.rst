@@ -62,13 +62,13 @@ binary compatibility:
 
 .. code-block:: text
 
-   <prefix>-<os>-<arch>-<compiler>-<dep-version>-<lockfile-hash>
+   <prefix>-<os>-<arch>-<libc>-<compiler>-<dep-version>-<openssl-abi>-<lockfile-hash>
 
 For example:
 
 .. code-block:: text
 
-   netsnmp510-Linux-X64-gcc13-py3.13-<sha256-of-build-config>
+   netsnmp510-Linux-X64-glibc-gcc13-openssl3.0-py3.13-<sha256-of-build-config>
 
 Notice the distinction between exact keys and ``restore-keys``:
 
@@ -110,6 +110,10 @@ from your own security review before adopting it.
            required: false
            type: boolean
            default: false
+         self_hosted_cache_base:
+           required: false
+           type: string
+           default: "/var/cache/actions-runner"
 
    permissions:
      contents: read
@@ -120,13 +124,6 @@ from your own security review before adopting it.
        env:
          CCACHE_BASEDIR: ${{ github.workspace }}
          CCACHE_MAXSIZE: "500M"
-         CACHE_KEY_PREFIX: >-
-           ccache-${{ runner.os }}-${{ runner.arch }}
-           -${{ inputs.compiler_tag }}
-         CACHE_ROOT: >-
-           ${{ inputs.is_self_hosted &&
-               format('{0}/cache', runner.temp) ||
-               format('{0}/.cache', github.workspace) }}
 
        steps:
          - name: Checkout repository
@@ -134,27 +131,64 @@ from your own security review before adopting it.
            with:
              persist-credentials: false
 
+         - name: Resolve cache paths and ABI tags
+           id: abi
+           shell: bash
+           run: |
+             if [[ "${{ inputs.is_self_hosted }}" == "true" ]]; then
+               # Persistent host-provisioned NVMe directory scoped by OS/arch/job
+               CACHE_ROOT="${{ inputs.self_hosted_cache_base }}/${RUNNER_OS}-${RUNNER_ARCH}/${GITHUB_JOB}"
+             else
+               CACHE_ROOT="${GITHUB_WORKSPACE}/.cache"
+             fi
+             mkdir -p "${CACHE_ROOT}/ccache" "${CACHE_ROOT}/netsnmp-${{ inputs.netsnmp_version }}"
+
+             if [[ "${RUNNER_OS}" == "Linux" ]]; then
+               if ldd --version 2>&1 | grep -qi musl; then
+                 LIBC_TAG="musl"
+               else
+                 LIBC_TAG="glibc"
+               fi
+             elif [[ "${RUNNER_OS}" == "macOS" ]]; then
+               LIBC_TAG="darwin"
+             else
+               LIBC_TAG="msvc"
+             fi
+
+             OPENSSL_ABI="$(openssl version 2>/dev/null | awk '{print $2}' | cut -d. -f1-2 || echo unknown)"
+
+             {
+               echo "CACHE_ROOT=${CACHE_ROOT}"
+               echo "CCACHE_DIR=${CACHE_ROOT}/ccache"
+             } >> "${GITHUB_ENV}"
+             {
+               echo "libc_tag=${LIBC_TAG}"
+               echo "openssl_abi=${OPENSSL_ABI}"
+             } >> "${GITHUB_OUTPUT}"
+
          - name: Restore ccache for C++17 objects
            if: ${{ !inputs.is_self_hosted }}
            uses: actions/cache@<40-char-verified-sha>
            with:
-             path: ${{ env.CACHE_ROOT }}/ccache
+             path: ${{ env.CCACHE_DIR }}
              key: >-
-               ccache-${{ runner.os }}-${{ runner.arch }}
+               ccache-${{ runner.os }}-${{ runner.arch }}-${{ steps.abi.outputs.libc_tag }}
                -${{ inputs.compiler_tag }}
                -netsnmp-${{ inputs.netsnmp_version }}
                -${{ hashFiles('setup.py', 'pyproject.toml') }}
              restore-keys: |
-               ${{ env.CACHE_KEY_PREFIX }}-
+               ccache-${{ runner.os }}-${{ runner.arch }}-${{ steps.abi.outputs.libc_tag }}-${{ inputs.compiler_tag }}-
 
          - name: Restore Net-SNMP prefix (exact match only)
+           if: ${{ !inputs.is_self_hosted }}
            uses: actions/cache@<40-char-verified-sha>
            with:
              path: ${{ env.CACHE_ROOT }}/netsnmp-${{ inputs.netsnmp_version }}
              key: >-
                netsnmp-${{ inputs.netsnmp_version }}
-               -${{ runner.os }}-${{ runner.arch }}
+               -${{ runner.os }}-${{ runner.arch }}-${{ steps.abi.outputs.libc_tag }}
                -${{ inputs.compiler_tag }}
+               -openssl-${{ steps.abi.outputs.openssl_abi }}
                -${{ hashFiles('build_utils.py', 'scripts/*netsnmp*') }}
 
          - name: Print runner cache path
@@ -162,6 +196,7 @@ from your own security review before adopting it.
            run: |
              echo "Using runner=${{ inputs.runner_label }}"
              echo "CACHE_ROOT=${CACHE_ROOT}"
+             echo "CCACHE_DIR=${CCACHE_DIR}"
 
 Note on tag immutability: never treat floating major tags (such as
 ``@v4``) as immutable. Pin third-party actions to full 40-character

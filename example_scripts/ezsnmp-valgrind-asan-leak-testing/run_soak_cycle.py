@@ -34,7 +34,7 @@ def run_soak_cycle(
     for _ in range(iterations):
         with Session(
             hostname=host,
-            remote_port=port,
+            port_number=port,
             community=community,
             version=2,
             timeout=1,

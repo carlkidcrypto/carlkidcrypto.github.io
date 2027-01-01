@@ -81,6 +81,12 @@ allocation stack traces for every native object.
      CXXFLAGS="-O1 -g -fno-omit-frame-pointer" \
      pip install --no-build-isolation --editable .
 
+   # Download CPython's suppression file matching your Python version
+   PY_VER="$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}")')"
+   curl -fsSL \
+     "https://raw.githubusercontent.com/python/cpython/v${PY_VER}/Misc/valgrind-python.supp" \
+     -o valgrind-python.supp
+
    # Run pytest under Valgrind Memcheck
    PYTHONMALLOC=malloc valgrind \
      --tool=memcheck \
@@ -167,7 +173,7 @@ A tight soak loop exercises repeated ``Session`` creation, scalar
        for _ in range(iterations):
            with Session(
                hostname=host,
-               remote_port=port,
+               port_number=port,
                community=community,
                version=2,
                timeout=1,
