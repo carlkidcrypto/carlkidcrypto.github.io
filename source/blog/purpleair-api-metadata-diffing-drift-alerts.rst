@@ -72,15 +72,17 @@ fleet in one request.
    from purpleair_api.PurpleAirAPIError import PurpleAirAPIError
    from purpleair_api.PurpleAirReadAPI import PurpleAirReadAPI
 
-   METADATA_FIELDS = (
-       "sensor_index,"
-       "name,"
-       "hardware,"
-       "firmware_version,"
-       "latitude,"
-       "longitude,"
-       "altitude,"
-       "channel_flags"
+   METADATA_FIELDS = ",".join(
+       [
+           "sensor_index",
+           "name",
+           "hardware",
+           "firmware_version",
+           "latitude",
+           "longitude",
+           "altitude",
+           "channel_flags",
+       ]
    )
 
 

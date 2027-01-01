@@ -8,15 +8,17 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any
 
-METADATA_FIELDS = (
-    "sensor_index,"
-    "name,"
-    "hardware,"
-    "firmware_version,"
-    "latitude,"
-    "longitude,"
-    "altitude,"
-    "channel_flags"
+METADATA_FIELDS = ",".join(
+    [
+        "sensor_index",
+        "name",
+        "hardware",
+        "firmware_version",
+        "latitude",
+        "longitude",
+        "altitude",
+        "channel_flags",
+    ]
 )
 
 
