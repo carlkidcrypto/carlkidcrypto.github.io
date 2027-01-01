@@ -161,14 +161,26 @@ from your own security review before adopting it.
              fi
              OPENSSL_ABI="${OPENSSL_ABI:-unknown}"
 
-             if [[ "${IS_SELF_HOSTED}" == "true" ]]; then
-               # Persistent host-provisioned NVMe directory scoped by full ABI identity
-               CACHE_ROOT="${SELF_HOSTED_CACHE_BASE}/${RUNNER_OS}-${RUNNER_ARCH}-${LIBC_TAG}/${GITHUB_JOB}"
+             # Validate caller-controlled inputs before constructing paths
+             for val in "${NETSNMP_VERSION}" "${COMPILER_TAG}"; do
+               if [[ ! "${val}" =~ ^[A-Za-z0-9._-]+$ ]] || [[ "${val}" == *".."* ]]; then
+                 echo "Invalid path token: ${val}" >&2
+                 exit 1
+               fi
+             done
+             if [[ "${SELF_HOSTED_CACHE_BASE}" != /var/cache/actions-runner* ]] || [[ "${SELF_HOSTED_CACHE_BASE}" == *".."* ]]; then
+               echo "Invalid self_hosted_cache_base: ${SELF_HOSTED_CACHE_BASE}" >&2
+               exit 1
+             fi
+
+             # Only reuse persistent host cache on trusted/protected refs, scoped by repo & ref
+             if [[ "${IS_SELF_HOSTED}" == "true" && "${GITHUB_EVENT_NAME}" != "pull_request" ]]; then
+               CACHE_ROOT="${SELF_HOSTED_CACHE_BASE}/${GITHUB_REPOSITORY}/${GITHUB_REF_NAME//\//_}/${RUNNER_OS}-${RUNNER_ARCH}-${LIBC_TAG}/${GITHUB_JOB}"
              else
                CACHE_ROOT="${GITHUB_WORKSPACE}/.cache"
              fi
              NETSNMP_PREFIX="${CACHE_ROOT}/netsnmp-${NETSNMP_VERSION}-${COMPILER_TAG}-openssl-${OPENSSL_ABI}-${NETSNMP_CONFIG_HASH:-none}"
-             mkdir -p "${CACHE_ROOT}/ccache" "${NETSNMP_PREFIX}"
+             mkdir -p "${CACHE_ROOT}/ccache" "$(dirname "${NETSNMP_PREFIX}")"
 
              {
                echo "CACHE_ROOT=${CACHE_ROOT}"
@@ -204,10 +216,17 @@ from your own security review before adopting it.
              NETSNMP_VERSION: ${{ inputs.netsnmp_version }}
            run: |
              if [[ ! -f "${NETSNMP_PREFIX}/lib/libnetsnmp.a" ]]; then
-               ./scripts/build_netsnmp.sh --version "${NETSNMP_VERSION}" --prefix "${NETSNMP_PREFIX}"
+               STAGING_PREFIX="${NETSNMP_PREFIX}.tmp.${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}"
+               trap 'rm -rf "${STAGING_PREFIX}"' EXIT
+               ./scripts/build_netsnmp.sh --version "${NETSNMP_VERSION}" --prefix "${STAGING_PREFIX}"
+               # Atomically publish into the shared prefix (concurrent winners keep theirs)
+               mv -n "${STAGING_PREFIX}" "${NETSNMP_PREFIX}" 2>/dev/null || true
+               rm -rf "${STAGING_PREFIX}"
+               trap - EXIT
              fi
 
-         - name: Build C++17 extension with ccache
+         - name: Build C++17 extension with ccache (Linux/macOS)
+           if: ${{ runner.os != 'Windows' }}
            shell: bash
            env:
              RUNNER_LABEL: ${{ inputs.runner_label }}
@@ -217,6 +236,15 @@ from your own security review before adopting it.
              echo "CCACHE_DIR=${CCACHE_DIR}"
              CXX="ccache c++" PKG_CONFIG_PATH="${NETSNMP_PREFIX}/lib/pkgconfig" pip install --no-build-isolation --editable .
              ccache --show-stats
+
+         - name: Build C++17 extension with sccache (Windows MSVC)
+           if: ${{ runner.os == 'Windows' }}
+           shell: pwsh
+           run: |
+             $env:CMAKE_C_COMPILER_LAUNCHER = "sccache"
+             $env:CMAKE_CXX_COMPILER_LAUNCHER = "sccache"
+             pip install --no-build-isolation --editable .
+             sccache --show-stats
 
 Note on tag immutability: never treat floating major tags (such as
 ``@v4``) as immutable. Pin third-party actions to full 40-character
