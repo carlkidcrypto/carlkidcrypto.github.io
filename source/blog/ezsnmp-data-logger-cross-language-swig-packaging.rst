@@ -105,9 +105,14 @@ expose a pure C ABI with opaque handles instead.
 
 Notice why ``SampleRecord`` uses plain strings and booleans rather than
 ``std::variant`` or ``std::optional``: SWIG supports ``std::string``,
-``std::vector``, and fixed-width integers reliably across Python, C#,
-Go, and JavaScript, whereas C++17 vocabulary types often require custom
-typemaps for each target language.
+``std::vector``, and standard integer types across Python, C#, Go, and
+JavaScript without custom per-language vocabulary typemaps. One caveat
+for JavaScript/Node-API: SWIG's default 64-bit integer typemap converts
+``std::int64_t`` through JavaScript ``Number`` (53-bit safe integer
+precision, ``<= 9.0e15``). Unix millisecond timestamps (``~1.7e12``)
+fit safely within 53 bits, but if you need full 64-bit integer precision
+(e.g., SNMP ``Counter64`` values), pass them as strings or map them to
+JavaScript ``BigInt``.
 
 Step 2: Author One Shared SWIG Interface File
 ---------------------------------------------
