@@ -168,9 +168,21 @@ from your own security review before adopting it.
                  exit 1
                fi
              done
-             if [[ "${SELF_HOSTED_CACHE_BASE}" != /var/cache/actions-runner* ]] || [[ "${SELF_HOSTED_CACHE_BASE}" == *".."* ]]; then
-               echo "Invalid self_hosted_cache_base: ${SELF_HOSTED_CACHE_BASE}" >&2
-               exit 1
+             if [[ "${RUNNER_OS}" == "Windows" ]]; then
+               if [[ "${SELF_HOSTED_CACHE_BASE}" == "/var/cache/actions-runner" ]]; then
+                 SELF_HOSTED_CACHE_BASE="C:/actions-runner-cache"
+               fi
+               if [[ "${SELF_HOSTED_CACHE_BASE}" != C:/actions-runner-cache* && "${SELF_HOSTED_CACHE_BASE}" != /c/actions-runner-cache* ]] || [[ "${SELF_HOSTED_CACHE_BASE}" == *".."* ]]; then
+                 echo "Invalid Windows self_hosted_cache_base: ${SELF_HOSTED_CACHE_BASE}" >&2
+                 exit 1
+               fi
+               COMPILER_CACHE_TOOL="sccache"
+             else
+               if [[ "${SELF_HOSTED_CACHE_BASE}" != /var/cache/actions-runner* ]] || [[ "${SELF_HOSTED_CACHE_BASE}" == *".."* ]]; then
+                 echo "Invalid self_hosted_cache_base: ${SELF_HOSTED_CACHE_BASE}" >&2
+                 exit 1
+               fi
+               COMPILER_CACHE_TOOL="ccache"
              fi
 
              # Only reuse persistent host cache on trusted/protected refs, scoped by repo & ref
@@ -179,12 +191,15 @@ from your own security review before adopting it.
              else
                CACHE_ROOT="${GITHUB_WORKSPACE}/.cache"
              fi
+             COMPILER_CACHE_DIR="${CACHE_ROOT}/${COMPILER_CACHE_TOOL}"
              NETSNMP_PREFIX="${CACHE_ROOT}/netsnmp-${NETSNMP_VERSION}-${COMPILER_TAG}-openssl-${OPENSSL_ABI}-${NETSNMP_CONFIG_HASH:-none}"
-             mkdir -p "${CACHE_ROOT}/ccache" "$(dirname "${NETSNMP_PREFIX}")"
+             mkdir -p "${COMPILER_CACHE_DIR}" "$(dirname "${NETSNMP_PREFIX}")"
 
              {
                echo "CACHE_ROOT=${CACHE_ROOT}"
+               echo "COMPILER_CACHE_DIR=${COMPILER_CACHE_DIR}"
                echo "CCACHE_DIR=${CACHE_ROOT}/ccache"
+               echo "SCCACHE_DIR=${CACHE_ROOT}/sccache"
                echo "NETSNMP_PREFIX=${NETSNMP_PREFIX}"
              } >> "${GITHUB_ENV}"
              {
@@ -192,11 +207,11 @@ from your own security review before adopting it.
                echo "openssl_abi=${OPENSSL_ABI}"
              } >> "${GITHUB_OUTPUT}"
 
-         - name: Restore ccache for C++17 objects
+         - name: Restore compiler cache (ccache/sccache) for C++17 objects
            if: ${{ !inputs.is_self_hosted }}
            uses: actions/cache@<40-char-verified-sha>
            with:
-             path: ${{ env.CCACHE_DIR }}
+             path: ${{ env.COMPILER_CACHE_DIR }}
              key: ccache-${{ runner.os }}-${{ runner.arch }}-${{ steps.abi.outputs.libc_tag }}-${{ inputs.compiler_tag }}-netsnmp-${{ inputs.netsnmp_version }}-${{ hashFiles('setup.py', 'pyproject.toml') }}
              restore-keys: |
                ccache-${{ runner.os }}-${{ runner.arch }}-${{ steps.abi.outputs.libc_tag }}-${{ inputs.compiler_tag }}-
@@ -243,6 +258,8 @@ from your own security review before adopting it.
            run: |
              $env:CMAKE_C_COMPILER_LAUNCHER = "sccache"
              $env:CMAKE_CXX_COMPILER_LAUNCHER = "sccache"
+             $env:EZSNMP_NETSNMP_INCLUDE_DIR = "$env:NETSNMP_PREFIX\include"
+             $env:EZSNMP_NETSNMP_LIB_DIR = "$env:NETSNMP_PREFIX\lib"
              pip install --no-build-isolation --editable .
              sccache --show-stats
 
