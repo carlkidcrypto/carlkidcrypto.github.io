@@ -87,6 +87,11 @@ allocation stack traces for every native object.
      "https://raw.githubusercontent.com/python/cpython/v${PY_VER}/Misc/valgrind-python.supp" \
      -o valgrind-python.supp
 
+   # Download the soak harness (Step 3) so this block is independently runnable
+   curl -fsSL \
+     "https://raw.githubusercontent.com/carlkidcrypto/carlkidcrypto.github.io/main/example_scripts/ezsnmp-valgrind-asan-leak-testing/run_soak_cycle.py" \
+     -o run_soak_cycle.py
+
    # Run the downloadable soak harness (Step 3) under Valgrind Memcheck
    PYTHONMALLOC=malloc valgrind \
      --tool=memcheck \
@@ -128,6 +133,13 @@ allocations:
 
 .. code-block:: bash
 
+   # Ensure the soak harness is present locally
+   if [[ ! -f run_soak_cycle.py ]]; then
+     curl -fsSL \
+       "https://raw.githubusercontent.com/carlkidcrypto/carlkidcrypto.github.io/main/example_scripts/ezsnmp-valgrind-asan-leak-testing/run_soak_cycle.py" \
+       -o run_soak_cycle.py
+   fi
+
    ASAN_LIB="$(gcc -print-file-name=libasan.so)"
 
    # Pass 1: Out-of-bounds, use-after-free, and UB checks only (LSan disabled)
@@ -136,12 +148,13 @@ allocations:
    UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=1" \
      python3 run_soak_cycle.py
 
-   # Pass 2: Native leak detection with LeakSanitizer enabled
-   printf 'leak:libpython\nleak:PyObject_\n' > lsan-python.supp
+   # Pass 2: Native leak detection with LeakSanitizer enabled (no overly broad
+   # libpython/PyObject_ suppressions that could hide extension leaks; inspect
+   # reported stacks directly or suppress only specific CPython init frames)
    PYTHONMALLOC=malloc \
    LD_PRELOAD="${ASAN_LIB}" \
    ASAN_OPTIONS="detect_leaks=1:halt_on_error=1" \
-   LSAN_OPTIONS="suppressions=lsan-python.supp" \
+   LSAN_OPTIONS="print_suppressions=1" \
      python3 run_soak_cycle.py
 
 Step 3: Write a Modern ezsnmp Memory-Soak Test
