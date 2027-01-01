@@ -17,6 +17,8 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   shared-workflows-matrix-caching-strategies
+
    ezsnmp-data-logger-cross-language-swig-packaging
 
    ezsnmp-valgrind-asan-leak-testing
@@ -86,6 +88,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 shared-workflows: Self-Hosted & OS Matrix Caching Strategies
+      :link: shared-workflows-matrix-caching-strategies
+      :link-type: doc
+
+      Speed up C++17 and Net-SNMP 5.10 builds across Linux, macOS, and Windows GitHub Actions runners using deterministic cache keys, least-privilege reusable workflows, and SHA-pinned actions.
+
+      +++
+      📅 *December 30, 2026* • ⏱️ *8 min read* • `shared-workflows` `GitHub Actions` `Caching` `C++17`
 
    .. grid-item-card:: 📖 ezsnmp_data_logger: Cross-Language SWIG Packaging
       :link: ezsnmp-data-logger-cross-language-swig-packaging
