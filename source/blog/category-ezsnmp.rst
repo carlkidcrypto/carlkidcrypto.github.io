@@ -17,6 +17,8 @@ High-throughput SNMP network automation, SNMPv3 cryptography, protocol telemetry
    :maxdepth: 1
    :hidden:
 
+   ezsnmp-valgrind-asan-leak-testing
+
    shared-workflows-agentic-docs-pr-preflight
    ezsnmp-data-logger-multi-sink-routing
    ezsnmp-ip-sla-synthetic-latency-telemetry
@@ -82,6 +84,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 ezsnmp: Valgrind & ASan Leak Testing for C++17 Python Extensions
+      :link: ezsnmp-valgrind-asan-leak-testing
+      :link-type: doc
+
+      Catch memory leaks, use-after-free bugs, and C/Python boundary issues in C++17 Python extensions with Valgrind and AddressSanitizer (ASan), using practical patterns from ezsnmp.
+
+      +++
+      📅 *December 28, 2026* • ⏱️ *8 min read* • `ezsnmp` `C++17` `Net-SNMP` `Valgrind`
 
    .. grid-item-card:: 📖 Agentic Docs & PR Preflight Checks with shared-workflows
       :link: shared-workflows-agentic-docs-pr-preflight
