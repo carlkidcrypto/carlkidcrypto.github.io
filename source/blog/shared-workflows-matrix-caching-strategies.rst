@@ -163,7 +163,7 @@ from your own security review before adopting it.
 
              # Validate caller-controlled inputs before constructing paths
              for val in "${NETSNMP_VERSION}" "${COMPILER_TAG}"; do
-               if [[ ! "${val}" =~ ^[A-Za-z0-9._-]+$ ]] || [[ "${val}" == *".."* ]]; then
+               if [[ ! "${val}" =~ ^[A-Za-z0-9._-]+$ ]] || [[ "${val}" == "." ]] || [[ "${val}" == ".." ]] || [[ "${val}" == *".."* ]]; then
                  echo "Invalid path token: ${val}" >&2
                  exit 1
                fi
@@ -172,22 +172,25 @@ from your own security review before adopting it.
                if [[ "${SELF_HOSTED_CACHE_BASE}" == "/var/cache/actions-runner" ]]; then
                  SELF_HOSTED_CACHE_BASE="C:/actions-runner-cache"
                fi
-               if [[ "${SELF_HOSTED_CACHE_BASE}" != C:/actions-runner-cache* && "${SELF_HOSTED_CACHE_BASE}" != /c/actions-runner-cache* ]] || [[ "${SELF_HOSTED_CACHE_BASE}" == *".."* ]]; then
+               if [[ "${SELF_HOSTED_CACHE_BASE}" != "C:/actions-runner-cache" && "${SELF_HOSTED_CACHE_BASE}" != "C:/actions-runner-cache/"* && "${SELF_HOSTED_CACHE_BASE}" != "/c/actions-runner-cache" && "${SELF_HOSTED_CACHE_BASE}" != "/c/actions-runner-cache/"* ]] || [[ "${SELF_HOSTED_CACHE_BASE}" == *".."* ]]; then
                  echo "Invalid Windows self_hosted_cache_base: ${SELF_HOSTED_CACHE_BASE}" >&2
                  exit 1
                fi
                COMPILER_CACHE_TOOL="sccache"
              else
-               if [[ "${SELF_HOSTED_CACHE_BASE}" != /var/cache/actions-runner* ]] || [[ "${SELF_HOSTED_CACHE_BASE}" == *".."* ]]; then
+               if [[ "${SELF_HOSTED_CACHE_BASE}" != "/var/cache/actions-runner" && "${SELF_HOSTED_CACHE_BASE}" != "/var/cache/actions-runner/"* ]] || [[ "${SELF_HOSTED_CACHE_BASE}" == *".."* ]]; then
                  echo "Invalid self_hosted_cache_base: ${SELF_HOSTED_CACHE_BASE}" >&2
                  exit 1
                fi
                COMPILER_CACHE_TOOL="ccache"
              fi
 
-             # Only reuse persistent host cache on trusted/protected refs, scoped by repo & ref
+             # Collision-free ref hash (distinguishes refs/heads/main vs refs/tags/main and feature/foo vs feature_foo)
+             REF_HASH="$(printf '%s' "${GITHUB_REF}" | sha256sum | cut -c1-16)"
+
+             # Only reuse persistent host cache on trusted/protected refs, scoped by repo & ref hash
              if [[ "${IS_SELF_HOSTED}" == "true" && "${GITHUB_EVENT_NAME}" != "pull_request" ]]; then
-               CACHE_ROOT="${SELF_HOSTED_CACHE_BASE}/${GITHUB_REPOSITORY}/${GITHUB_REF_NAME//\//_}/${RUNNER_OS}-${RUNNER_ARCH}-${LIBC_TAG}/${GITHUB_JOB}"
+               CACHE_ROOT="${SELF_HOSTED_CACHE_BASE}/${GITHUB_REPOSITORY}/ref-${REF_HASH}/${RUNNER_OS}-${RUNNER_ARCH}-${LIBC_TAG}/${GITHUB_JOB}"
              else
                CACHE_ROOT="${GITHUB_WORKSPACE}/.cache"
              fi
@@ -224,8 +227,8 @@ from your own security review before adopting it.
              path: ${{ env.NETSNMP_PREFIX }}
              key: netsnmp-${{ inputs.netsnmp_version }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.abi.outputs.libc_tag }}-${{ inputs.compiler_tag }}-openssl-${{ steps.abi.outputs.openssl_abi }}-${{ hashFiles('build_utils.py', 'scripts/*netsnmp*') }}
 
-         - name: Build Net-SNMP prefix on cache miss
-           if: ${{ steps.netsnmp_cache.outputs.cache-hit != 'true' }}
+         - name: Build Net-SNMP prefix on cache miss (Linux/macOS)
+           if: ${{ runner.os != 'Windows' && steps.netsnmp_cache.outputs.cache-hit != 'true' }}
            shell: bash
            env:
              NETSNMP_VERSION: ${{ inputs.netsnmp_version }}
@@ -239,6 +242,24 @@ from your own security review before adopting it.
                rm -rf "${STAGING_PREFIX}"
                trap - EXIT
              fi
+
+         - name: Build Net-SNMP prefix on cache miss (Windows MSVC)
+           if: ${{ runner.os == 'Windows' && steps.netsnmp_cache.outputs.cache-hit != 'true' }}
+           shell: pwsh
+           env:
+             NETSNMP_VERSION: ${{ inputs.netsnmp_version }}
+           run: |
+             if (-not (Test-Path "$env:NETSNMP_PREFIX\lib\netsnmp.lib")) {
+               $staging = "$env:NETSNMP_PREFIX.tmp.$env:GITHUB_RUN_ID.$env:GITHUB_RUN_ATTEMPT"
+               try {
+                 .\scripts\prepare_windows_netsnmp.ps1 -Version $env:NETSNMP_VERSION -Prefix $staging
+                 if (-not (Test-Path $env:NETSNMP_PREFIX)) {
+                   Move-Item -Path $staging -Destination $env:NETSNMP_PREFIX
+                 }
+               } finally {
+                 if (Test-Path $staging) { Remove-Item -Recurse -Force $staging }
+               }
+             }
 
          - name: Build C++17 extension with ccache (Linux/macOS)
            if: ${{ runner.os != 'Windows' }}
