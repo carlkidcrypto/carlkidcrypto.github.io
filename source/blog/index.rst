@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 purpleair_api: Sensor Metadata Diffing & Drift Alerts for Fleets
+      :link: purpleair-api-metadata-diffing-drift-alerts
+      :link-type: doc
+
+      Detect firmware, hardware, location, and channel_flags drift across private PurpleAir sensor fleets using PurpleAirReadAPI.request_members_data(), deterministic JSON snapshots, and explicit PurpleAirAPIError handling.
+
+      +++
+      📅 *December 31, 2026* • ⏱️ *8 min read* • `purpleair_api` `Python` `Air Quality` `Telemetry`
+
    .. grid-item-card:: 📖 shared-workflows: Self-Hosted & OS Matrix Caching Strategies
       :link: shared-workflows-matrix-caching-strategies
       :link-type: doc

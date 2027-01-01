@@ -20,6 +20,8 @@ Articles
    :maxdepth: 1
    :hidden:
 
+   purpleair-api-metadata-diffing-drift-alerts
+
    purpleair-api-local-lan-cloud-failover
    purpleair-api-private-sensor-groups
    purpleair-api-spatial-grid-coverage-audit
@@ -38,6 +40,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 purpleair_api: Sensor Metadata Diffing & Drift Alerts for Fleets
+      :link: purpleair-api-metadata-diffing-drift-alerts
+      :link-type: doc
+
+      Detect firmware, hardware, location, and channel_flags drift across private PurpleAir sensor fleets using PurpleAirReadAPI.request_members_data(), deterministic JSON snapshots, and explicit PurpleAirAPIError handling.
+
+      +++
+      📅 *December 31, 2026* • ⏱️ *8 min read* • `purpleair_api` `Python` `Air Quality` `Telemetry`
 
    .. grid-item-card:: 📖 purpleair_api: Local LAN Polling vs. Cloud API Failover
       :link: purpleair-api-local-lan-cloud-failover
