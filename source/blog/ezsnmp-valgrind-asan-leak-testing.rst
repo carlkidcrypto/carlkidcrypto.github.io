@@ -87,7 +87,7 @@ allocation stack traces for every native object.
      "https://raw.githubusercontent.com/python/cpython/v${PY_VER}/Misc/valgrind-python.supp" \
      -o valgrind-python.supp
 
-   # Run pytest under Valgrind Memcheck
+   # Run the downloadable soak harness (Step 3) under Valgrind Memcheck
    PYTHONMALLOC=malloc valgrind \
      --tool=memcheck \
      --leak-check=full \
@@ -96,7 +96,7 @@ allocation stack traces for every native object.
      --track-origins=yes \
      --error-exitcode=1 \
      --suppressions=valgrind-python.supp \
-     python3 -m pytest tests/test_memory_soak.py
+     python3 run_soak_cycle.py
 
 Even with ``PYTHONMALLOC=malloc``, CPython leaves a few intentional
 process-lifetime allocations (like interned strings and module state)
@@ -120,17 +120,29 @@ UndefinedBehaviorSanitizer enabled:
 
 On Linux, ASan expects its runtime library to be loaded *before* Python
 imports your ``.so`` extension. Use ``LD_PRELOAD`` (discovering the
-runtime path dynamically with ``gcc``) and suppress LeakSanitizer on
-CPython's exit-time globals when focusing on out-of-bounds or
-use-after-free defects:
+runtime path dynamically with ``gcc``). Run two complementary passes
+against ``run_soak_cycle.py``: a fast out-of-bounds / use-after-free /
+UB pass with ``detect_leaks=0``, and a LeakSanitizer-enabled pass with
+an ``LSAN_OPTIONS`` suppression file for CPython's intentional exit-time
+allocations:
 
 .. code-block:: bash
 
    ASAN_LIB="$(gcc -print-file-name=libasan.so)"
+
+   # Pass 1: Out-of-bounds, use-after-free, and UB checks only (LSan disabled)
    LD_PRELOAD="${ASAN_LIB}" \
    ASAN_OPTIONS="detect_leaks=0:halt_on_error=1:abort_on_error=1" \
    UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=1" \
-     python3 -m pytest tests/test_memory_soak.py
+     python3 run_soak_cycle.py
+
+   # Pass 2: Native leak detection with LeakSanitizer enabled
+   printf 'leak:libpython\nleak:PyObject_\n' > lsan-python.supp
+   PYTHONMALLOC=malloc \
+   LD_PRELOAD="${ASAN_LIB}" \
+   ASAN_OPTIONS="detect_leaks=1:halt_on_error=1" \
+   LSAN_OPTIONS="suppressions=lsan-python.supp" \
+     python3 run_soak_cycle.py
 
 Step 3: Write a Modern ezsnmp Memory-Soak Test
 ----------------------------------------------
