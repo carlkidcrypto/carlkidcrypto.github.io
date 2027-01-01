@@ -134,15 +134,14 @@ from your own security review before adopting it.
          - name: Resolve cache paths and ABI tags
            id: abi
            shell: bash
+           env:
+             IS_SELF_HOSTED: ${{ inputs.is_self_hosted }}
+             SELF_HOSTED_CACHE_BASE: ${{ inputs.self_hosted_cache_base }}
+             NETSNMP_VERSION: ${{ inputs.netsnmp_version }}
+             COMPILER_TAG: ${{ inputs.compiler_tag }}
+             NETSNMP_CONFIG_HASH: ${{ hashFiles('build_utils.py', 'scripts/*netsnmp*') }}
            run: |
-             if [[ "${{ inputs.is_self_hosted }}" == "true" ]]; then
-               # Persistent host-provisioned NVMe directory scoped by OS/arch/job
-               CACHE_ROOT="${{ inputs.self_hosted_cache_base }}/${RUNNER_OS}-${RUNNER_ARCH}/${GITHUB_JOB}"
-             else
-               CACHE_ROOT="${GITHUB_WORKSPACE}/.cache"
-             fi
-             mkdir -p "${CACHE_ROOT}/ccache" "${CACHE_ROOT}/netsnmp-${{ inputs.netsnmp_version }}"
-
+             set -euo pipefail
              if [[ "${RUNNER_OS}" == "Linux" ]]; then
                if ldd --version 2>&1 | grep -qi musl; then
                  LIBC_TAG="musl"
@@ -155,11 +154,26 @@ from your own security review before adopting it.
                LIBC_TAG="msvc"
              fi
 
-             OPENSSL_ABI="$(openssl version 2>/dev/null | awk '{print $2}' | cut -d. -f1-2 || echo unknown)"
+             if command -v openssl >/dev/null 2>&1; then
+               OPENSSL_ABI="$(openssl version | awk '{print $2}' | cut -d. -f1-2)"
+             else
+               OPENSSL_ABI="unknown"
+             fi
+             OPENSSL_ABI="${OPENSSL_ABI:-unknown}"
+
+             if [[ "${IS_SELF_HOSTED}" == "true" ]]; then
+               # Persistent host-provisioned NVMe directory scoped by full ABI identity
+               CACHE_ROOT="${SELF_HOSTED_CACHE_BASE}/${RUNNER_OS}-${RUNNER_ARCH}-${LIBC_TAG}/${GITHUB_JOB}"
+             else
+               CACHE_ROOT="${GITHUB_WORKSPACE}/.cache"
+             fi
+             NETSNMP_PREFIX="${CACHE_ROOT}/netsnmp-${NETSNMP_VERSION}-${COMPILER_TAG}-openssl-${OPENSSL_ABI}-${NETSNMP_CONFIG_HASH:-none}"
+             mkdir -p "${CACHE_ROOT}/ccache" "${NETSNMP_PREFIX}"
 
              {
                echo "CACHE_ROOT=${CACHE_ROOT}"
                echo "CCACHE_DIR=${CACHE_ROOT}/ccache"
+               echo "NETSNMP_PREFIX=${NETSNMP_PREFIX}"
              } >> "${GITHUB_ENV}"
              {
                echo "libc_tag=${LIBC_TAG}"
@@ -171,32 +185,38 @@ from your own security review before adopting it.
            uses: actions/cache@<40-char-verified-sha>
            with:
              path: ${{ env.CCACHE_DIR }}
-             key: >-
-               ccache-${{ runner.os }}-${{ runner.arch }}-${{ steps.abi.outputs.libc_tag }}
-               -${{ inputs.compiler_tag }}
-               -netsnmp-${{ inputs.netsnmp_version }}
-               -${{ hashFiles('setup.py', 'pyproject.toml') }}
+             key: ccache-${{ runner.os }}-${{ runner.arch }}-${{ steps.abi.outputs.libc_tag }}-${{ inputs.compiler_tag }}-netsnmp-${{ inputs.netsnmp_version }}-${{ hashFiles('setup.py', 'pyproject.toml') }}
              restore-keys: |
                ccache-${{ runner.os }}-${{ runner.arch }}-${{ steps.abi.outputs.libc_tag }}-${{ inputs.compiler_tag }}-
 
          - name: Restore Net-SNMP prefix (exact match only)
+           id: netsnmp_cache
            if: ${{ !inputs.is_self_hosted }}
            uses: actions/cache@<40-char-verified-sha>
            with:
-             path: ${{ env.CACHE_ROOT }}/netsnmp-${{ inputs.netsnmp_version }}
-             key: >-
-               netsnmp-${{ inputs.netsnmp_version }}
-               -${{ runner.os }}-${{ runner.arch }}-${{ steps.abi.outputs.libc_tag }}
-               -${{ inputs.compiler_tag }}
-               -openssl-${{ steps.abi.outputs.openssl_abi }}
-               -${{ hashFiles('build_utils.py', 'scripts/*netsnmp*') }}
+             path: ${{ env.NETSNMP_PREFIX }}
+             key: netsnmp-${{ inputs.netsnmp_version }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.abi.outputs.libc_tag }}-${{ inputs.compiler_tag }}-openssl-${{ steps.abi.outputs.openssl_abi }}-${{ hashFiles('build_utils.py', 'scripts/*netsnmp*') }}
 
-         - name: Print runner cache path
+         - name: Build Net-SNMP prefix on cache miss
+           if: ${{ steps.netsnmp_cache.outputs.cache-hit != 'true' }}
            shell: bash
+           env:
+             NETSNMP_VERSION: ${{ inputs.netsnmp_version }}
            run: |
-             echo "Using runner=${{ inputs.runner_label }}"
+             if [[ ! -f "${NETSNMP_PREFIX}/lib/libnetsnmp.a" ]]; then
+               ./scripts/build_netsnmp.sh --version "${NETSNMP_VERSION}" --prefix "${NETSNMP_PREFIX}"
+             fi
+
+         - name: Build C++17 extension with ccache
+           shell: bash
+           env:
+             RUNNER_LABEL: ${{ inputs.runner_label }}
+           run: |
+             echo "Using runner=${RUNNER_LABEL}"
              echo "CACHE_ROOT=${CACHE_ROOT}"
              echo "CCACHE_DIR=${CCACHE_DIR}"
+             CXX="ccache c++" PKG_CONFIG_PATH="${NETSNMP_PREFIX}/lib/pkgconfig" pip install --no-build-isolation --editable .
+             ccache --show-stats
 
 Note on tag immutability: never treat floating major tags (such as
 ``@v4``) as immutable. Pin third-party actions to full 40-character
