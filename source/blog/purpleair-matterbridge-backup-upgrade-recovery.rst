@@ -166,7 +166,7 @@ harmless display-name edits.
 .. code-block:: typescript
 
    export interface SensorEntry {
-     sensorIndex: number;
+     sensorIndex: string;
      deviceName: string;
      mac?: string;
    }
@@ -175,8 +175,8 @@ harmless display-name edits.
      return raw.trim().toLowerCase().replace(/[^0-9a-f]/g, "");
    }
 
-   export function endpointIdForSensor(sensorIndex: number): string {
-     return `purpleair-${sensorIndex}`;
+   export function endpointIdForSensor(sensorIndex: string): string {
+     return `purpleair-${sensorIndex.trim()}`;
    }
 
    export function diffEndpointIdentities(
@@ -198,13 +198,13 @@ harmless display-name edits.
    // Example smoke check: display-name rename keeps the same endpoint ID,
    // while changing sensorIndex flags an added/removed endpoint.
    const before: SensorEntry[] = [
-     { sensorIndex: 123456, deviceName: "Living Room PA", mac: "AA:BB:CC:DD:EE:01" },
+     { sensorIndex: "123456", deviceName: "Living Room PA", mac: "AA:BB:CC:DD:EE:01" },
    ];
    const renamedOnly: SensorEntry[] = [
-     { sensorIndex: 123456, deviceName: "Living Room PurpleAir", mac: "aa-bb-cc-dd-ee-01" },
+     { sensorIndex: "123456", deviceName: "Living Room PurpleAir", mac: "aa-bb-cc-dd-ee-01" },
    ];
    const indexChanged: SensorEntry[] = [
-     { sensorIndex: 654321, deviceName: "Living Room PurpleAir", mac: "aa-bb-cc-dd-ee-01" },
+     { sensorIndex: "654321", deviceName: "Living Room PurpleAir", mac: "aa-bb-cc-dd-ee-01" },
    ];
 
    console.log(
