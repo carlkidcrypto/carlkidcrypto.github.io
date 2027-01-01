@@ -44,6 +44,7 @@ def fetch_group_metadata(
     payload = client.request_members_data(
         group_id=group_id,
         fields=METADATA_FIELDS,
+        max_age=0,
     )
     field_names: list[str] = payload["fields"]
     rows: list[list[Any]] = payload["data"]

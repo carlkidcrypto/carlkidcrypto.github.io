@@ -105,6 +105,7 @@ fleet in one request.
        payload = client.request_members_data(
            group_id=group_id,
            fields=METADATA_FIELDS,
+           max_age=0,
        )
        field_names: list[str] = payload["fields"]
        rows: list[list[Any]] = payload["data"]
@@ -258,6 +259,7 @@ handling locally without an API key:
            self,
            group_id: int,
            fields: str,
+           max_age: int = 0,
        ) -> dict[str, Any]:
            return self.payload
 
@@ -317,7 +319,7 @@ Fleet Monitoring Checklist
 
 3. **Pair ``channel_flags`` alerts with dual-channel QA/QC**:
 
-   - When ``channel_flags`` flips nonzero, inspect ``pm2.5_cf_1`` A/B
+   - When ``channel_flags`` flips nonzero, inspect ``pm2.5_cf_1_a`` and ``pm2.5_cf_1_b`` A/B
      channel agreement before excluding the sensor from fleet averages.
 
 Further Reading
