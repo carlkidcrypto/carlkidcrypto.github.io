@@ -3,6 +3,24 @@
 Source: https://carlkidcrypto.github.io/blog/purpleair-api-metadata-diffing-drift-alerts.html
 """
 
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from typing import Any
+
+
+@dataclass(frozen=True)
+class SensorMetadata:
+    sensor_index: int
+    name: str | None
+    hardware: str | None
+    firmware_version: str | None
+    latitude: float | None
+    longitude: float | None
+    altitude: int | None
+    channel_flags: int | None
+
+
 @dataclass(frozen=True)
 class DriftEvent:
     sensor_index: int
