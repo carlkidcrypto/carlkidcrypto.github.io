@@ -91,7 +91,7 @@ Articles
       :link: ezsnmp-data-logger-cross-language-swig-packaging
       :link-type: doc
 
-      Share one C++17 SNMP telemetry engine across Python, Node.js N-API, C# .NET, and Go using SWIG interface contracts, ABI-stable value types, and clean per-language packaging patterns.
+      Share one C++17 SNMP telemetry engine across Python, Node.js N-API, C# .NET, and Go using SWIG interface contracts, SWIG-friendly value types, and clean per-language packaging patterns.
 
       +++
       📅 *December 29, 2026* • ⏱️ *8 min read* • `ezsnmp_data_logger` `C++17` `SWIG` `Python`
