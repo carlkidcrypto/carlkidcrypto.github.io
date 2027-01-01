@@ -74,6 +74,15 @@ All Posts
 .. grid:: 1
    :gutter: 3
 
+   .. grid-item-card:: 📖 purpleair-matterbridge: Backups, Upgrades & Zero-Re-Pairing Guide
+      :link: purpleair-matterbridge-backup-upgrade-recovery
+      :link-type: doc
+
+      Back up, upgrade, and migrate purpleair-matterbridge Docker deployments safely by preserving /data fabric state, keeping stable uniqueId mappings, and verifying host networking without re-pairing.
+
+      +++
+      📅 *December 27, 2026* • ⏱️ *8 min read* • `purpleair-matterbridge` `Matterbridge` `Matter 1.5.1` `Docker`
+
    .. grid-item-card:: 📖 purpleair_data_logger: High-Scale Fleet Batch Upserts with pg8000
       :link: purpleair-data-logger-fleet-batch-upserts-pg8000
       :link-type: doc
