@@ -74,6 +74,14 @@ Setting ``PYTHONMALLOC=malloc`` forces CPython to delegate allocations
 directly to the system ``malloc()``/``free()``, giving Valgrind clear
 allocation stack traces for every native object.
 
+Before running the Valgrind or ASan commands below, point the harness at
+a live local ``snmpd`` instance via ``SNMP_TEST_HOST`` (default
+``127.0.0.1``), ``SNMP_TEST_PORT`` (default ``11161`` for ``ezsnmp``'s
+unprivileged test daemon; override with ``SNMP_TEST_PORT=161`` for a
+standard system ``snmpd``), and ``SNMP_TEST_COMMUNITY`` (default
+``public``)—or set ``SNMP_EXPECT_TIMEOUT=1`` to test the timeout error
+cleanup path without a running agent.
+
 .. code-block:: bash
 
    # Build with debug symbols for readable native stack frames
@@ -271,9 +279,10 @@ Notice three important ``ezsnmp`` details in that harness:
 
 Why combine ``tracemalloc`` with Valgrind? ``tracemalloc`` only sees
 Python-level allocations, whereas Valgrind and ASan see the C++17 and
-Net-SNMP heap. If ``python_delta_kb`` stays flat while RSS climbs, you
-immediately know the leak lives in native C/C++ code rather than a
-retained Python list or closure.
+Net-SNMP heap. Note that flat ``python_delta_kb`` with rising RSS does
+not by itself prove a native leak—freed Python allocations can still
+leave allocator caches or heap fragmentation resident—so treat that
+pattern as a signal to confirm with Valgrind or LeakSanitizer.
 
 Step 4: Three Native Pitfalls to Audit First
 --------------------------------------------
@@ -298,10 +307,11 @@ extension, check these three high-probability areas first:
 
 3. **Unchecked SNMPv3 error paths**:
 
-   - Per RFC 3414, bad SNMPv3 credentials are silently dropped by agents
-     and surface as ``TimeoutError``. Include failing-credential calls
-     in your soak loop—error paths are where early ``return`` leaks
-     hide longest.
+   - Bad SNMPv3 credentials can either be silently dropped by agents
+     (surfacing as ``TimeoutError``) or return SNMPv3 ``REPORT`` PDUs
+     (such as unknown security name), which ``ezsnmp`` raises as
+     ``GenericError``. Include failing-credential calls in your soak
+     loop—error paths are where early ``return`` leaks hide longest.
 
 CI Matrix Checklist
 -------------------

@@ -126,6 +126,7 @@ language-specific quirks behind SWIG preprocessor macros.
    %module telemetry_engine
 
    %{
+   #include <exception>
    #include "telemetry_engine.hpp"
    %}
 
