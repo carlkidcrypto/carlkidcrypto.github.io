@@ -1,0 +1,243 @@
+.. meta::
+   :description: Speed up C++17 and Net-SNMP 5.10 builds across Linux, macOS, and Windows GitHub Actions runners using deterministic cache keys, least-privilege reusable workflows, and SHA-pinned actions.
+   :keywords: shared-workflows, GitHub Actions, Caching, C++17, Net-SNMP 5.10, Self-Hosted Runners, CI/CD, Python, ezsnmp, Networking, DevOps
+   :author: Carlos Santos (@carlkidcrypto)
+   :property=og:title: shared-workflows: Self-Hosted & OS Matrix Caching Strategies
+   :property=og:description: Speed up C++17 and Net-SNMP 5.10 builds across Linux, macOS, and Windows GitHub Actions runners using deterministic cache keys, least-privilege reusable workflows, and SHA-pinned actions.
+   :property=og:type: article
+   :property=og:url: https://carlkidcrypto.github.io/blog/shared-workflows-matrix-caching-strategies.html
+   :property=og:image: https://carlkidcrypto.github.io/_static/logo.png
+   :name=twitter:card: summary
+   :name=twitter:title: shared-workflows: Self-Hosted & OS Matrix Caching Strategies
+   :name=twitter:description: Speed up C++17 and Net-SNMP 5.10 builds across Linux, macOS, and Windows GitHub Actions runners using deterministic cache keys, least-privilege reusable workflows, and SHA-pinned actions.
+   :name=twitter:image: https://carlkidcrypto.github.io/_static/logo.png
+
+============================================================
+shared-workflows: Self-Hosted & OS Matrix Caching Strategies
+============================================================
+
+.. note::
+
+   * **Published:** December 30, 2026
+   * **Authors:** Written by Gemini Tasks, Co-Authored & Reviewed by `Carlos Santos (@carlkidcrypto) <https://github.com/carlkidcrypto>`_
+   * **Estimated Reading Time:** 8 minutes
+   * **Tags:** `shared-workflows` • `GitHub Actions` • `Caching` • `C++17` • `Net-SNMP 5.10` • `Self-Hosted Runners` • `CI/CD`
+
+Compiling C++17 Python extensions and native libraries like Net-SNMP
+5.10 from scratch on every pull request turns a two-minute CI check into
+a fifteen-minute bottleneck. Across a matrix of Linux, macOS, and
+Windows runners—especially when mixing GitHub-hosted and self-hosted
+machines—careless cache keys either miss constantly or silently serve
+ABI-incompatible object files.
+
+In this guide, we'll walk through **illustrative** reusable workflow
+patterns inspired by `shared-workflows
+<https://github.com/carlkidcrypto/shared-workflows>`_. Copy and adapt
+these templates into your own repository's ``.github/workflows/``
+directory to build deterministic, cross-OS caches with least-privilege
+permissions and immutable 40-character commit SHA pinning.
+
+Why Cross-OS Native Caches Fail
+-------------------------------
+
+Naive cache keys like ``key: ${{ runner.os }}-build`` break down on
+real C++17 toolchains for three reasons:
+
+* **Missing architecture and libc axes**: ``runner.os`` is ``Linux`` on
+  both ``x64`` glibc and ``arm64`` musl runners—restoring one onto the
+  other produces instant linker failures.
+* **Compiler and dependency drift**: Upgrading GCC, Clang, MSVC,
+  OpenSSL, or Net-SNMP 5.10 invalidates object ABIs even when your
+  repository files did not change.
+* **Shared disk contention on self-hosted runners**: Ephemeral hosted
+  runners start clean, whereas self-hosted runners reuse disk state
+  across jobs and need explicit cache-directory isolation per job or
+  branch ref.
+
+Anatomy of a Deterministic Cache Key
+------------------------------------
+
+Every native build cache key should encode the exact tuple that changes
+binary compatibility:
+
+.. code-block:: text
+
+   <prefix>-<os>-<arch>-<compiler>-<dep-version>-<lockfile-hash>
+
+For example:
+
+.. code-block:: text
+
+   netsnmp510-Linux-X64-gcc13-py3.13-<sha256-of-build-config>
+
+Notice the distinction between exact keys and ``restore-keys``:
+
+* For **compiled dependency prefixes** (like Net-SNMP 5.10 headers and
+  static archives), require an **exact key match** or rebuild cleanly.
+  Never fall back to a stale prefix from a different OpenSSL version.
+* For **compiler object caches** (like ``ccache`` or ``sccache``),
+  broad ``restore-keys`` are safe because the tool hashes each
+  translation unit's preprocessed source and compiler flags.
+
+Illustrative Reusable Caching Workflow
+--------------------------------------
+
+The template below is an **illustrative example** showing how to
+parameterize OS-specific cache setup in a single ``workflow_call``
+file. Replace the example 40-character commit SHAs with verified SHAs
+from your own security review before adopting it.
+
+.. code-block:: yaml
+
+   # Illustrative template: publish in your own repository under
+   # .github/workflows/native-build-cache.yml
+   name: Native Build with Deterministic Cache
+
+   on:
+     workflow_call:
+       inputs:
+         runner_label:
+           required: true
+           type: string
+         netsnmp_version:
+           required: false
+           type: string
+           default: "5.10"
+         compiler_tag:
+           required: true
+           type: string
+         is_self_hosted:
+           required: false
+           type: boolean
+           default: false
+
+   permissions:
+     contents: read
+
+   jobs:
+     build:
+       runs-on: ${{ inputs.runner_label }}
+       env:
+         CCACHE_BASEDIR: ${{ github.workspace }}
+         CCACHE_MAXSIZE: "500M"
+         CACHE_KEY_PREFIX: >-
+           ccache-${{ runner.os }}-${{ runner.arch }}
+           -${{ inputs.compiler_tag }}
+         CACHE_ROOT: >-
+           ${{ inputs.is_self_hosted &&
+               format('{0}/cache', runner.temp) ||
+               format('{0}/.cache', github.workspace) }}
+
+       steps:
+         - name: Checkout repository
+           uses: actions/checkout@<40-char-verified-sha>
+           with:
+             persist-credentials: false
+
+         - name: Restore ccache for C++17 objects
+           if: ${{ !inputs.is_self_hosted }}
+           uses: actions/cache@<40-char-verified-sha>
+           with:
+             path: ${{ env.CACHE_ROOT }}/ccache
+             key: >-
+               ccache-${{ runner.os }}-${{ runner.arch }}
+               -${{ inputs.compiler_tag }}
+               -netsnmp-${{ inputs.netsnmp_version }}
+               -${{ hashFiles('setup.py', 'pyproject.toml') }}
+             restore-keys: |
+               ${{ env.CACHE_KEY_PREFIX }}-
+
+         - name: Restore Net-SNMP prefix (exact match only)
+           uses: actions/cache@<40-char-verified-sha>
+           with:
+             path: ${{ env.CACHE_ROOT }}/netsnmp-${{ inputs.netsnmp_version }}
+             key: >-
+               netsnmp-${{ inputs.netsnmp_version }}
+               -${{ runner.os }}-${{ runner.arch }}
+               -${{ inputs.compiler_tag }}
+               -${{ hashFiles('build_utils.py', 'scripts/*netsnmp*') }}
+
+         - name: Print runner cache path
+           shell: bash
+           run: |
+             echo "Using runner=${{ inputs.runner_label }}"
+             echo "CACHE_ROOT=${CACHE_ROOT}"
+
+Note on tag immutability: never treat floating major tags (such as
+``@v4``) as immutable. Pin third-party actions to full 40-character
+commit SHAs whenever you enforce supply-chain immutability.
+
+Self-Hosted vs. Hosted Runner Comparison
+----------------------------------------
+
+.. list-table:: Caching Strategy by Runner Type
+   :header-rows: 1
+   :widths: 22 26 26 26
+
+   * - Dimension
+     - GitHub-Hosted Runners
+     - Self-Hosted Runners
+     - Recommended Rule
+   * - Disk lifetime
+     - Ephemeral per job
+     - Persistent across jobs
+     - Isolate temp dirs per run
+   * - ``ccache`` storage
+     - ``actions/cache`` restore/save
+     - Local NVMe directory
+     - Skip upload/download overhead
+   * - Parallel jobs
+     - Isolated VM per matrix entry
+     - May share host filesystem
+     - Scope ``CACHE_ROOT`` by job/arch
+   * - Stale artifact risk
+     - Bounded by cache key
+     - High if ``build/`` persists
+     - Clean ``build/`` before configure
+
+On **self-hosted runners**, uploading a 500 MB ``ccache`` tarball over
+the WAN to GitHub's cache service often takes longer than reading it
+directly from local NVMe. Pointing ``CCACHE_DIR`` at a persistent,
+architecture-scoped host directory avoids network round-trips while
+keeping ``actions/cache`` strictly for clean ephemeral runners.
+
+Practical Checklist for Matrix Caching
+--------------------------------------
+
+1. **Validate YAML before pushing**:
+
+   - Run ``actionlint`` locally and in CI to catch invalid expressions,
+     missing inputs, or unquoted matrix keys early.
+
+2. **Separate read-only PR jobs from cache writers**:
+
+   - Remember that PRs from forks can read base-branch caches but cannot
+     write back to them. Keep cache keys readable from ``main`` so
+     external contributors still benefit from warm builds.
+
+3. **Include compiler version in keys**:
+
+   - When runners auto-update Xcode, Homebrew, or Visual Studio Build
+     Tools, include the resolved compiler version in ``compiler_tag``
+     so stale objects are never linked against a newer standard library.
+
+4. **Measure hit rates explicitly**:
+
+   - Print ``ccache --show-stats`` at the end of every build job so
+     silent cache misses (caused by accidental timestamp or path drift)
+     show up immediately in logs.
+
+Further Reading
+---------------
+
+- `shared-workflows repository
+  <https://github.com/carlkidcrypto/shared-workflows>`_
+- `More technical posts on carlkidcrypto.github.io
+  <https://carlkidcrypto.github.io/blog/>`_
+
+----
+
+.. warning::
+
+   AI-generated content may contain misinformation or mistakes. A human
+   does review this, but we are only human.
