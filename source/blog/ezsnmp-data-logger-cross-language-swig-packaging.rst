@@ -136,6 +136,8 @@ language-specific quirks behind SWIG preprocessor macros.
            $action
        } catch (const std::exception& e) {
            SWIG_exception(SWIG_RuntimeError, e.what());
+       } catch (...) {
+           SWIG_exception(SWIG_RuntimeError, "Unknown C++ exception");
        }
    }
 
@@ -178,7 +180,7 @@ glue, then ships it using that ecosystem's native artifact format:
      - Distribution Artifact
      - Key Build Note
    * - Python
-     - ``swig -python -c++``
+     - ``swig -python -threads -c++``
      - Standalone wheel (``manylinux``, ``musllinux``, macOS, Win)
      - Build via ``cibuildwheel``; release GIL on I/O
    * - Node.js
@@ -210,21 +212,29 @@ version and verify generated interfaces in one deterministic script:
    # illustrative: generate SWIG wrappers from one pinned interface
    set -euo pipefail
 
+   SWIG_BIN="${SWIG_BIN:-swig}"
+   EXPECTED_SWIG_VERSION="${EXPECTED_SWIG_VERSION:-4.2.1}"
+   if ! "${SWIG_BIN}" -version | grep -q "SWIG Version ${EXPECTED_SWIG_VERSION}"; then
+     echo "Expected SWIG ${EXPECTED_SWIG_VERSION}; got:" >&2
+     "${SWIG_BIN}" -version >&2
+     exit 1
+   fi
+
    IFACE="swig/telemetry_engine.i"
    INC="include"
 
    mkdir -p build/swig/{python,node,csharp,go}
 
-   swig -c++ -python -I"${INC}" \
+   "${SWIG_BIN}" -c++ -python -threads -I"${INC}" \
      -outdir build/swig/python -o build/swig/python/wrap.cpp "${IFACE}"
 
-   swig -c++ -javascript -napi -I"${INC}" \
+   "${SWIG_BIN}" -c++ -javascript -napi -I"${INC}" \
      -o build/swig/node/wrap.cpp "${IFACE}"
 
-   swig -c++ -csharp -I"${INC}" \
+   "${SWIG_BIN}" -c++ -csharp -I"${INC}" \
      -outdir build/swig/csharp -o build/swig/csharp/wrap.cpp "${IFACE}"
 
-   swig -c++ -go -cgo -intgosize 64 -I"${INC}" \
+   "${SWIG_BIN}" -c++ -go -cgo -intgosize 64 -I"${INC}" \
      -outdir build/swig/go -o build/swig/go/wrap.cpp "${IFACE}"
 
    echo "Generated SWIG wrappers for Python, Node.js, C#, and Go."
