@@ -288,6 +288,21 @@ handling locally without an API key:
        for evt in diff_metadata_snapshots(base, curr):
            print(evt)
 
+       class FailingReadClient:
+           def request_members_data(
+               self,
+               group_id: int,
+               fields: str,
+               max_age: int = 0,
+           ) -> dict[str, Any]:
+               raise RuntimeError("simulated PurpleAirAPIError")
+
+       try:
+           fetch_group_metadata(FailingReadClient(), 42)
+           raise AssertionError("Expected error propagation from fetch_group_metadata")
+       except RuntimeError as exc:
+           print("Propagated API error:", exc)
+
 📥 `Download this script: 04_request_members_data.py <https://raw.githubusercontent.com/carlkidcrypto/carlkidcrypto.github.io/main/example_scripts/purpleair-api-metadata-diffing-drift-alerts/04_request_members_data.py>`_
 
 Running that script prints:

@@ -152,3 +152,18 @@ if __name__ == "__main__":
     curr = fetch_group_metadata(StubReadClient(current_payload), 42)
     for evt in diff_metadata_snapshots(base, curr):
         print(evt)
+
+    class FailingReadClient:
+        def request_members_data(
+            self,
+            group_id: int,
+            fields: str,
+            max_age: int = 0,
+        ) -> dict[str, Any]:
+            raise RuntimeError("simulated PurpleAirAPIError")
+
+    try:
+        fetch_group_metadata(FailingReadClient(), 42)
+        raise AssertionError("Expected error propagation from fetch_group_metadata")
+    except RuntimeError as exc:
+        print("Propagated API error:", exc)
