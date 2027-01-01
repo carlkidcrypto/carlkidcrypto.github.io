@@ -20,6 +20,8 @@ Articles
    :maxdepth: 1
    :hidden:
 
+   purpleair-matterbridge-backup-upgrade-recovery
+
    purpleair-matterbridge-hysteresis-automations
    purpleair-matterbridge-dynamic-sensor-discovery
 
@@ -37,6 +39,15 @@ Articles
 
 .. grid:: 1
    :gutter: 3
+
+   .. grid-item-card:: 📖 purpleair-matterbridge: Backups, Upgrades & Zero-Re-Pairing Guide
+      :link: purpleair-matterbridge-backup-upgrade-recovery
+      :link-type: doc
+
+      Back up, upgrade, and migrate purpleair-matterbridge Docker deployments safely by preserving /data fabric state, keeping stable uniqueId mappings, and verifying host networking without re-pairing.
+
+      +++
+      📅 *December 27, 2026* • ⏱️ *8 min read* • `purpleair-matterbridge` `Matterbridge` `Matter 1.5.1` `Docker`
 
    .. grid-item-card:: 📖 Hysteresis-Driven Air Purifier & ERV Automations
       :link: purpleair-matterbridge-hysteresis-automations
